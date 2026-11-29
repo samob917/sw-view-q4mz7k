@@ -344,6 +344,172 @@ h2.sec{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:22px 0 12px}
 .accact .quiet:hover{border-color:#F8717155;color:#F87171}
 .accnote{font-size:12px;color:var(--dim);font-style:italic}
 .accnone{padding:18px 4px;color:var(--dim);font-size:13px;text-align:center}
+/* PEOPLE (AB, 2026-11-20). Same parts as the swap board redesign -- .srch, .ccard choice cards,
+   .tgl switches, .pfoot -- so the two read as one app. Role colours: provider green (the app's
+   signal), admin violet, view-only blue, clinic desk amber. */
+.pav{--rc:var(--signal);display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;
+  font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--ink);background:color-mix(in srgb,var(--rc) 22%,var(--panel));
+  border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent)}
+.pav.plg{width:56px;height:56px;font-size:19px}
+.r-admin{--rc:#8B5CF6}.r-viewer{--rc:#3B82F6}.r-clinic{--rc:#D97706}.r-doctor{--rc:var(--signal)}
+.pplhd{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.pplcount{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pplcount b{font-size:16px;letter-spacing:-.01em}
+.pplcount span{font-size:12.5px;color:var(--dim)}
+.pplcount em{font-style:normal;color:var(--alert);font-weight:650}
+.sheet .pplAdd,.pplAdd{width:auto;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;white-space:nowrap}
+.pplq{margin-bottom:10px}
+.pplf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pplsel{position:relative;min-width:0}
+.pplf .pplsel select{width:100%;min-width:0;font-size:16px;font-weight:600;padding:8px 28px 8px 12px;border-radius:12px;line-height:1.3;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  border:1px solid var(--line);color:var(--dim);background-color:var(--panel);background-repeat:no-repeat;background-position:right 10px center}
+@media (max-width:560px){ .pplf{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* People | History, one quiet segmented switch under the count (AB, 2026-11-28). */
+.ppltabs{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:3px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:0 0 12px}
+.ppltabs button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:650;color:var(--dim)}
+.ppltabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px var(--shadow)}
+/* The timeline: newest first, a day label, the actor's initials, one sentence. */
+.phall{display:flex;flex-direction:column}
+.phday{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:14px 2px 6px}
+.phday:first-child{margin-top:2px}
+.phrow{display:flex;gap:11px;align-items:flex-start;padding:9px 2px;position:relative}
+.phrow+.phrow::before{content:'';position:absolute;left:17px;top:-9px;height:18px;width:2px;background:var(--line)}
+.phrow .pav{width:34px;height:34px;font-size:12px}
+.phtxt{flex:1;min-width:0;font-size:13.5px;line-height:1.42;color:var(--dim)}
+.phtxt b{color:var(--ink);font-weight:650}
+.phtime{display:block;font-size:11.5px;color:var(--faint);margin-top:1px}
+/* Code and invite on the person page: hidden until asked, copy beside it. */
+.ppsecret{font-family:var(--mono);font-size:14.5px;letter-spacing:.04em;color:var(--ink);word-break:break-all}
+.ppsecret.masked{letter-spacing:.18em;color:var(--dim)}
+.ppicons{display:flex;gap:4px;flex:none}
+.ppib{all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--dim);border:1px solid var(--line);background:var(--panel)}
+.ppib:hover{color:var(--ink);border-color:var(--line2)}
+.ppib.done{color:var(--ok-ink);border-color:var(--signal)}
+.pchd{font-size:12.5px;color:var(--dim);margin:0 2px 8px}
+.pclist{margin-top:0}
+.pcrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid var(--line)}
+.pcrow:first-child{border-top:0}
+.pcmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pcmain b{font-size:14.5px;font-weight:650}
+.pcmain>span{font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcmain .ppsecret{font-size:13.5px;margin-top:2px}
+.pcnone{font-size:12.5px;color:var(--faint)}
+.pcnone .lnk.ppsm{margin:0;font-size:12.5px}
+.pcrow .ppicons .ppib{width:32px;height:32px}
+.ppmail{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);
+  font-family:inherit;font-size:13px;line-height:1.5;white-space:pre-wrap;color:var(--ink)}
+.ppmail b{display:block;margin-bottom:6px}
+.lnk.ppsm{font-size:12.5px;color:var(--dim);margin-top:6px;align-self:flex-start}
+.pp2s{display:flex;align-items:center;gap:10px}
+.pp2s .tgl{margin:0}
+/* "Start as" picker: the team-schedule people picker, single choice, grouped by division. */
+.nplk .pkrbody{max-height:min(42vh,320px)}
+.nplkrow{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px;cursor:pointer}
+.nplkrow:hover{background:var(--panel2)}
+.nplkrow span{flex:1;min-width:0}
+.nplkrow i{font-style:normal;color:var(--signal);font-weight:800;visibility:hidden}
+.nplkrow.on{background:color-mix(in srgb,var(--signal) 10%,var(--panel))}
+.nplkrow.on i{visibility:visible}
+.nplk .pkrbody .pkrrow.pkrhd{margin-top:0;padding:12px 14px 6px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);cursor:default}
+.nplk .pkrbody .pkrrow.pkrhd:first-child{border-top:0;padding-top:10px}
+.nplk .pkrhd .n{font-weight:650;letter-spacing:0;margin-left:4px}
+/* Reports on a view-only home, for someone an admin has given them to. */
+.rptcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.rptcard:hover{border-color:var(--line2)}
+.rptcard b{display:block;font-size:15px}
+.rptcard span{display:block;font-size:12.5px;color:var(--dim)}
+.rptcard svg{flex:none;color:var(--signal)}
+.pplf .pplsel.on select{background-color:var(--ink);color:var(--panel);border-color:var(--ink)}
+.ppllist{display:flex;flex-direction:column;margin-top:10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+/* The swap-board switch: three choices, the one in force outlined. */
+.pplrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid var(--line)}
+.pplrow:first-child{border-top:0}
+.pplrow:hover{background:var(--panel2)}
+.pplrow.st-disabled{opacity:.55}
+.pplrow.st-locked{box-shadow:inset 3px 0 0 var(--alert)}
+.pplmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pplmain b{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:5px}
+.pplmain span{font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pplmain .pplseen{font-size:11.5px;color:var(--faint)}
+.pplk{display:inline-flex;color:var(--dim)}
+.pplside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.pplchev{display:flex;color:var(--faint);flex:none}
+.prole{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;
+  color:color-mix(in srgb,var(--rc) 70%,var(--ink));background:color-mix(in srgb,var(--rc) 15%,transparent)}
+.pstat{font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--panel2);color:var(--dim)}
+.pstat.ok{background:var(--ok);color:var(--ok-ink)}
+.pstat.warn{background:var(--warn);color:var(--warn-ink)}
+.pstat.bad{background:var(--bad);color:var(--bad-ink)}
+.pphead{display:flex;align-items:center;gap:14px;padding:4px 2px 14px}
+.pphw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pphw b{font-size:18px;letter-spacing:-.02em}
+.pphw>span{font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.ppchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pplock{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;padding:11px 12px;border-radius:12px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--dim);margin-bottom:6px}
+.pplock svg{flex:none;margin-top:2px}
+.ppsec{margin-top:16px}
+.ppsec h4{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+#ppRole,#apAcc{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.ccard.ro{cursor:default;opacity:.55}
+.ccard.ro.on{opacity:1}
+.pphint{font-size:12.5px;color:var(--dim);line-height:1.45;margin-top:8px}
+.ppconfirm{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--signal);background:color-mix(in srgb,var(--signal) 8%,var(--panel));
+  font-size:13.5px;line-height:1.45}
+.ppcb{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.sheet .ppcb .btn,.ppcb .btn{width:auto;padding:9px 16px}
+.pprow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.ppsec h4+.pprow{border-top:0}
+.ppk{flex:0 0 118px;color:var(--dim)}
+.ppv{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ppv b.ok{color:var(--ok-ink)}.ppv b.warn{color:var(--warn-ink)}
+.ppa{flex:none}
+.sheet .ppa .btn,.ppa .btn,.sheet .ppbtns .btn,.ppbtns .btn{width:auto;white-space:nowrap}
+.ppdev{display:block}
+.ppbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pphist{display:flex;flex-direction:column;gap:10px}
+.pphrow{display:flex;gap:10px;font-size:13px;line-height:1.4}
+.pphrow span{display:block;font-size:11.5px;color:var(--faint)}
+.pphdot{width:8px;height:8px;border-radius:50%;background:var(--line2);flex:none;margin-top:6px}
+.ppempty{font-size:13px;color:var(--dim)}
+.ppdanger{padding-top:14px;border-top:1px solid var(--line)}
+.ppsent{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--ok);color:var(--ok-ink);margin-bottom:4px}
+.ppsent.warn{background:var(--warn);color:var(--warn-ink)}
+@media (max-width:420px){ .ppk{flex-basis:96px} .pplhd .pplAdd span{display:none} .pplhd .pplAdd{padding:10px 12px} }
+/* ADD A PROVIDER (Aaron, 2026-11-13). Built from the same parts as the rest of this sheet: .fld
+   fields, the .acctabs segmented control for Kind, .accrow for the added list. The result sheet's
+   code is the one thing on it that has to be read aloud or typed, so it is big and monospaced. */
+.np2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.np2 .fld{min-width:0}
+.npkinds{overflow:visible}
+.npkinds .acctab{flex:1 1 0;padding:10px 8px;font-size:13px}
+.npdone{display:flex;gap:12px;align-items:center;padding:4px 2px 12px}
+.npdone b{display:block;font-size:16px;letter-spacing:-.01em}
+.npdone span{font-size:12.5px;color:var(--dim)}
+.npok{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:var(--ok);color:var(--ok-ink);border:1px solid color-mix(in srgb,var(--signal) 45%,transparent)}
+.npok svg{width:19px;height:19px}
+.npcard{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:var(--panel2);margin-top:10px}
+.nplbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.npcoderow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.npcode{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:.05em;color:var(--ink);
+  background:var(--panel);border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;
+  user-select:all;-webkit-user-select:all;word-break:break-all}
+.npcoderow .btn.sm,.npmhd .btn.sm{width:auto;flex:0 0 auto;white-space:nowrap}
+.nphint{font-size:12px;color:var(--faint);line-height:1.5;margin-top:8px}
+.npmhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.npto{font-size:12.5px;color:var(--dim);margin-top:2px;word-break:break-all}
+.npsubj{font-weight:700;font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.npbody{white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:13.5px;line-height:1.55;
+  color:var(--ink);margin:6px 0 0;max-height:300px;overflow:auto;user-select:text;-webkit-user-select:text}
+.btn.npcopied{border-color:var(--signal);color:var(--signal)}
+.btnrow a.btn{display:flex;text-decoration:none;box-sizing:border-box}
+.npsec{margin-top:12px}
+.npsechd{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--dim)}
+.npsechd .n{font-weight:500;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
 /* On a phone the chips always take their own line. Left to wrap naturally they sat beside a
    short name and under a long one, so the same list looked like two different designs. */
 @media(max-width:559px){ .accchips{flex-basis:100%} }
@@ -1359,6 +1525,8 @@ textarea.ta{width:100%;background:var(--panel);border:1px solid var(--line2);bor
 @media (max-width:400px){ .addrow.rprange{grid-template-columns:auto 1fr;grid-template-areas:none;grid-auto-flow:row} }
 .gtab.byunit td.gu{vertical-align:top;font-size:11.5px;line-height:1.3;padding:4px 6px;min-width:84px;color:var(--ink);font-weight:600}
 .gtab.byunit td.gu div{white-space:nowrap}
+/* A day the unit runs with nobody on it: said, quietly. Same weight as the empty board row. */
+.gtab.byunit td.gu.nobody{color:var(--faint);font-weight:500;font-style:italic}
 .gtab th.gh.today{outline:2px solid var(--signal);outline-offset:-2px}
 .pkrrow.band{background:var(--panel2);font-weight:650}
 .pkrrow.sub{padding-left:38px}
@@ -1710,6 +1878,14 @@ body.adminmode main{padding:0}
   padding:7px 0;border-bottom:1px solid var(--line)}
 .onrow:last-child{border-bottom:0}
 .onrow.isrole .onshift{color:var(--dim);font-style:italic}
+/* An empty seat (the client, 2026-11-13): present, in its place, and quiet. */
+.onrow.isnobody .onshift{color:var(--dim);font-weight:500}
+.onrow.isnobody .onwho{color:var(--faint);font-style:italic}
+/* A presence line (SAH Fellow) is not a person: its value is a small tag in the team's colour. */
+.prestag{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;padding:0 8px;
+  border-radius:999px;color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
+.prestag.off{color:var(--dim);background:transparent;border-color:var(--line2)}
 /* THE DOT BELONGS ON THE FIRST LINE, NOT IN THE MIDDLE OF THE ROW. It was align-self:center,
    which centres it over the whole row - fine while every row was one line, wrong the moment a
    unit has enough people to wrap (Admin runs to three lines). The label sat on line one and the
@@ -1872,6 +2048,46 @@ body:has(#homeWrap.on){padding-bottom:0}
 .pane>.note,#subNudge+.note{margin-top:18px;margin-bottom:26px;line-height:1.55}
 .swcard .swact+#notifyCard,.swact{margin-bottom:4px}
 
+/* People parts, kept here so the People page stands on its own (the swap redesign that
+   first carried them is not on this build). */
+.srch{display:flex;align-items:center;gap:8px;padding:0 12px;height:40px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.srch:focus-within{border-color:var(--signal);color:var(--ink)}
+.srch input{all:unset;flex:1;min-width:0;font-size:14.5px;color:var(--ink)}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px}
+.ccard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel2);transition:border-color .15s,background .15s}
+.ccard:hover{border-color:var(--line2)}
+.cci{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--dim);margin-bottom:6px;transition:background .15s,color .15s}
+.ccard b{font-size:14px}
+.ccard>span:last-child{font-size:12px;color:var(--dim);line-height:1.3}
+.ccard.on{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--panel2))}
+.ccard.on .cci{background:var(--signal);color:var(--chip-ink)}
+.tgl{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--dim);margin:12px 0 10px;cursor:pointer}
+.tgl input{position:absolute;opacity:0;pointer-events:none}
+.tglk{width:38px;height:22px;border-radius:999px;background:var(--line2);position:relative;flex:none;transition:background .15s}
+.tglk::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.tgl input:checked+.tglk{background:var(--signal)}
+.tgl input:checked+.tglk::after{transform:translateX(16px)}
+.tgl[hidden]{display:none}
+.pq{margin-top:18px}
+.pq:first-child{margin-top:4px}
+.pqh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin-bottom:10px}
+.spkm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.spkm::-webkit-scrollbar{display:none}
+.spkm button{all:unset;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.spkm button span{opacity:.7;margin-left:2px}
+.spkm button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.pfsum{flex:1;min-width:0;font-size:13.5px;display:flex;flex-direction:column;line-height:1.3}
+.pfsum b{font-size:14.5px}
+.pf1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)!important;font-size:13.5px!important}
+.pfsum span{color:var(--dim);font-size:12.5px}
+.pfbtns{display:flex;gap:6px;flex:none}
+.sheet .pfbtns .btn,.pfbtns .btn{width:auto;padding:11px 18px}
+.sheet .pfbtns .btn.gho,.pfbtns .btn.gho{background:none;border-color:transparent;color:var(--dim);padding:11px 8px}
+.sheet.tall{height:86vh}
+.pfoot{position:sticky;bottom:-1px;margin:18px -4px 0;padding:12px 4px 6px;background:linear-gradient(to bottom,transparent,var(--panel) 16px);display:flex;align-items:center;gap:12px}
+.sheet.tall:has(>.bd>.cbar){display:flex;flex-direction:column}
+.sheet.tall:has(>.bd>.cbar)>.bd{flex:1 0 auto;display:flex;flex-direction:column}
+.sheet.tall:has(>.bd>.cbar)>.bd>.cbar{margin-top:auto}
 </style>
 
 <header class="top">
@@ -2315,6 +2531,9 @@ function openAccountSheet(){
       <span><span class="t">${esc(who)}</span><span class="s">${ROLE==='admin'?'Administrator - full dashboard access':'Signed in'}</span></span></div>
     ${ME?`<div class="row"><span class="sp" style="background:var(--line2)"></span>
       <span><span class="t">Viewing</span><span class="s">${esc(fullOf(ME))}’s schedule</span></span></div>`:''}
+    ${(!isAdmin()&&!readOnlyRole()&&canReport())?`<div class="row"><span class="sp" style="background:var(--signal)"></span>
+      <span style="flex:1"><span class="t">Reports</span><span class="s">Count shifts by people, dates and assignments</span></span>
+      <button class="btn sm" id="acRpt">Open</button></div>`:''}
     <div class="row"><span class="sp" style="background:var(--line2)"></span>
       <span><span class="t">App version</span><span class="s" id="acBuild">${esc(BUILD)}${
         TEST_BUILD?' · test copy':''}</span></span></div>
@@ -2390,6 +2609,7 @@ function openAccountSheet(){
   const zsel=$('#acSize');
   if(zsel)zsel.onchange=()=>{ setCalScale(zsel.value); track('cal_size',{scale:CALSCALE});
                               if(CUR==='sched')renderSched(); };
+  { const ar=$('#acRpt'); if(ar)ar.onclick=()=>showReport(); }
   const wsel=$('#acWk');
   if(wsel)wsel.onchange=()=>{
     setWeekStart(wsel.value);
@@ -4090,8 +4310,8 @@ function unitBands(){
     const f=teamFilterSet(id); return {id,label,units:f?[...f.set]:[]}; });
 }
 function unitAll(){ return [...new Set(unitBands().flatMap(b=>b.units))]; }
-function unitSites(){ return HOSPITALS.map(([id,label,units])=>({id,label,units:units.slice(),site:true})); }
-function unitSystems(){ return SYSTEMS.map(([id,label,units])=>({id,label,units:units.slice(),site:true})); }
+function unitSites(){ return UNITSETS().filter(([id])=>HOSPITALS.some(h=>h[0]===id)).map(([id,label,units])=>({id,label,units:units.slice(),site:true})); }
+function unitSystems(){ return UNITSETS().filter(([id])=>SYSTEMS.some(h=>h[0]===id)).map(([id,label,units])=>({id,label,units:units.slice(),site:true})); }
 function unitToggles(){ return unitBands().concat(unitSites(),unitSystems()); }
 function unitLabel(sel){
   if(!sel.size)return 'All assignments';
@@ -4571,8 +4791,16 @@ function teamUnitGrid(people){
   const seen=new Set();
   const cells={};
   days.forEach(d=>people.forEach(p=>(teamCell(p,d)||[]).forEach(sh=>{ seen.add(sh); (cells[sh+'|'+d]=cells[sh+'|'+d]||[]).push(p); })));
+  /* AN EMPTY UNIT KEEPS ITS ROW (the client, 2026-11-13, with the Now board's "Nobody"). This
+     kept only units somebody chosen was on, so a seat nobody held vanished from "who is on Y" --
+     the desk's question, and the one place an empty seat most needs to be seen. A day the unit
+     runs and nobody holds now reads "Nobody"; a day it does not run stays blank. Rows are added
+     for every assignment, or for the ones a filter names; the people chosen do not decide it,
+     because nobody being on a unit is not a fact about them. */
+  const vac=new Set(), vacUnits=new Set();
+  days.forEach(d=>emptyUnitsOn(d).forEach(u=>{ vac.add(u+'|'+d); vacUnits.add(u); }));
   const order=[].concat(DATA.icu||[],DATA.clinic||[],DATA.noc||[],DATA.swing||[],['Day Jeopardy','IP Backup',REQ_OFF,REQ_CME,REQ_PTO,REQ_ALT]);
-  const units=(TFILTER?[...TFILTER]:[...seen]).filter(u=>seen.has(u)).sort((a,b)=>(order.indexOf(a)+1||999)-(order.indexOf(b)+1||999)||a.localeCompare(b));
+  const units=(TFILTER?[...TFILTER]:[...new Set([...seen,...vacUnits])]).filter(u=>seen.has(u)||vacUnits.has(u)).sort((a,b)=>(order.indexOf(a)+1||999)-(order.indexOf(b)+1||999)||a.localeCompare(b));
   if(!units.length)return '<div class="empty">Nothing on those assignments for those people in this period.</div>';
   /* A WEEK PER BAND, DOWN THE PAGE (Sam, 2026-10-15: "can we make the admin view viewable by
      month instead of as a scroll - admin view as a page as she sent"). This drew ONE table with a
@@ -4600,6 +4828,8 @@ function teamUnitGrid(people){
           if(!d)return '<td class="gc gu blank"></td>';
           const who=(cells[u+'|'+d]||[]).sort();
           const we=dowOf(d)>=5;
+          if(!who.length&&vac.has(u+'|'+d))
+            return `<td class="gc gu nobody${we?' we':''}${d===todayISO()?' istoday':''}" title="Nobody on ${esc(m.label||u)}">Nobody</td>`;
           return `<td class="gc gu${we?' we':''}${d===todayISO()?' istoday':''}"${who.length?` style="background:${m.color}22"`:''} title="${
             esc(who.map(p=>fullOf(p)||p).join(', '))}">${who.map(p=>`<div>${esc(p)}</div>`).join('')}</td>`;
         }).join('')}</tr>`; }).join('');
@@ -4822,9 +5052,91 @@ const SYSTEMS=[
   ['advent', 'AdventHealth', ['Parker ICU','CR/PKR','LAH ICU 1','LAH ICU 2/PTR','LAH CVICU',
      'Porter ICU','Avista/North 2','South Swing','PTR NOC','LAH NOC']],
 ];
-const UNITSETS=()=>HOSPITALS.concat(SYSTEMS);
+/* AN ADDED SHIFT WITH A SITE JOINS THAT SITE (AB, 2026-11-28: "click Littleton you should now see
+   that shift even if nobody"). Its site comes from /api/config (extraUnits[].site, set in the
+   dashboard's Add shift dialog); each system takes the added shifts of the sites under it, the way
+   Aaron's two boards split the hospitals. NOW_EXTRA is declared further down, so it is read
+   defensively: before it exists the sets are exactly the fixed ones. */
+const SITE_SYSTEMS={aah:['common','advent'],crah:['advent'],lah:['advent'],pah:['advent'],pkr:['advent'],
+                    sah:['common'],san:['common']};
+const UNITSETS=()=>{
+  let ex=[]; try{ ex=(NOW_EXTRA||[]).filter(u=>u&&u.name&&u.site); }catch(e){}
+  const plus=(units,keep)=>units.concat(ex.filter(keep).map(u=>u.name).filter(n=>!units.includes(n)));
+  return HOSPITALS.map(([id,l,u])=>[id,l,plus(u,x=>x.site===id)])
+    .concat(SYSTEMS.map(([id,l,u])=>[id,l,plus(u,x=>(SITE_SYSTEMS[x.site]||[]).includes(id))]));
+};
 let ONFILTER=null;        // null = everything. Otherwise a Set of unit keys.
 let ONFILTERNAME='';
+
+/* WHICH UNITS RUN ON A DAY WITH NOBODY ON THEM (the client, 2026-11-13: an empty shift should
+   show as "Nobody" rather than be missing). Three ways a seat can be empty, and each one is
+   known somewhere different:
+     - the published schedule has the cell and nobody in it -> DATA.vacant, from the build;
+     - an admin cleared it since -> an overlay edit on that date and unit, which the server has
+       already applied to everybody's day, so the edit alone says the unit runs that day;
+     - it is a shift added by hand, which starts blank -> /api/config's extraUnits, unless the
+       admin turned "show on Now when empty" off for it.
+   A unit is listed only if one of those says it runs, so a clinic that is closed on a Friday is
+   still absent rather than reported empty. Held is asked of the whole roster, never a filtered
+   view: "nobody" is a fact about the unit, not about whoever the screen is showing. */
+let NOW_EXTRA=[];          // extraUnits from /api/config, for the shifts added by hand
+function emptyUnitsOn(iso){
+  if(!knownDate(iso))return [];
+  const held=new Set();
+  whoRoster().forEach(p=>{ const a=anyDayOf(p,iso); if(a)(a.s||[]).forEach(s=>held.add(s)); });
+  const runs=new Set(((DATA.vacant||{})[iso])||[]);
+  // EDITS is declared further down the script; read defensively so an early render cannot throw.
+  let edits=[]; try{ edits=EDITS||[]; }catch(e){}
+  const extra={}; (NOW_EXTRA||[]).forEach(u=>{ if(u&&u.name)extra[u.name]=u; });
+  // An edit is evidence only for a unit the app still knows: a real shift, or an added one that
+  // is still listed. A row the admin stopped listing does not come back as "Nobody".
+  edits.forEach(o=>{ if(o&&o.date===iso&&!o.layered&&o.unit&&((DATA.meta||{})[o.unit]||extra[o.unit]))
+    runs.add(o.unit); });
+  Object.values(extra).forEach(u=>runs.add(u.name));
+  const roles=DATA.roles||{};
+  // "Show on Now when empty" switched off for an added shift hides its empty days, however known.
+  return [...runs].filter(u=>u!=='Admin'&&!roles[u]&&!held.has(u)&&!(extra[u]&&extra[u].nowEmpty===false));
+}
+
+/* WHO ELSE IS IN THE BUILDING (Aaron, 2026-11-13: St. Anthony has university fellows and the docs
+   want to see whether the fellow is there that day). Not a shift -- none of CCPSA's doctors is
+   ever on it -- so it lives in /api/presence, never in DATA.day, and nothing that counts, checks,
+   swaps or feeds a calendar can see it. It is drawn here and nowhere else on the phone.
+   PRESENCE_AT says where each one sits: after the units of its site, in that site's band, and
+   only when the hospital filter is showing that site. */
+let PRESENCE={}, PRESENCE_DEFS={};
+const PRESENCE_AT={
+  'SAH Fellow':{band:'ICU - Day',
+                after:['Red - Neuro/Trauma (201-224)','Yellow - CICU-M (225-236)',
+                       'Green - CICU-C (237-248)','Blue - SMICU (329-340)']},
+};
+// The fellow's team colours are the SAH units' own, so "Blue" on the board is the Blue it means.
+const PRESENCE_COLOR={Blue:'#60A5FA',Red:'#FF6B6B'};
+function presenceOn(iso){
+  const out=[];
+  Object.keys(PRESENCE_AT).forEach(name=>{
+    const v=((PRESENCE||{})[name]||{})[iso];
+    if(!v)return;                       // not set is not "Off": nobody has said, so say nothing
+    const at=PRESENCE_AT[name];
+    if(ONFILTER&&!at.after.some(u=>ONFILTER.has(u)))return;
+    out.push({name,value:v,band:at.band,after:at.after});
+  });
+  return out;
+}
+async function loadNowExtras(){
+  /* Both are small and neither may hold up the board: a failure leaves it exactly as it was
+     before these existed. The presence window is the span the app can show, read by month on
+     the server, so one call covers every day the date picker can reach. */
+  const sp=spanDates();
+  const cfgP=fetch(API+'/config').then(r=>r.ok?r.json():null).then(c=>{
+    if(c&&Array.isArray(c.extraUnits))NOW_EXTRA=c.extraUnits.filter(u=>u&&u.name);
+    // A hospital chosen before the added shifts arrived is widened to take theirs too.
+    if(ONFILTER&&ONFILTERNAME){ const h=UNITSETS().find(x=>x[1]===ONFILTERNAME); if(h)ONFILTER=new Set(h[2]); }
+  }).catch(()=>{});
+  const preP=api('/presence'+(sp.length?`?from=${sp[0]}&to=${sp[1]}`:'')).then(r=>{
+    if(r&&r.presence){PRESENCE=r.presence; PRESENCE_DEFS=r.defs||{};} }).catch(()=>{});
+  await Promise.all([cfgP,preP]);
+}
 
 function whosOnHTML(iso){
   if(!knownDate(iso))
@@ -4849,7 +5161,10 @@ function whosOnHTML(iso){
     (a.s||[]).forEach(sh=>{ if(!OFF_BOARD.has(sh)&&keep(sh)&&isRealShift(p,iso,sh)) rows.push({sh,p,role:false}); });
     (a.r||[]).forEach(r=>{ if(!OFF_BOARD.has(r)&&keep(r)) rows.push({sh:r,p,role:true}); });
   });
-  if(!rows.length)
+  // Empty seats obey the hospital filter exactly as a held one does.
+  const empties=emptyUnitsOn(iso).filter(keep);
+  const pres=presenceOn(iso);
+  if(!rows.length&&!empties.length&&!pres.length)
     return ONFILTER
       ? `<div class="empty">Nobody on ${esc(ONFILTERNAME||'this selection')} that day.</div>`
       : '<div class="empty">Nobody scheduled.</div>';
@@ -4879,6 +5194,7 @@ function whosOnHTML(iso){
   ];                                  // no Admin band - see OFF_BOARD above
   const byShift={};
   rows.forEach(r=>{(byShift[r.sh]=byShift[r.sh]||{role:r.role,who:[]}).who.push(r.p);});
+  empties.forEach(u=>{ if(!byShift[u])byShift[u]={role:false,who:[],empty:true}; });
   /* DATA.roles IS the layered-role registry, and membership of it is the real test - not how a
      given day happened to store the assignment. Orientation is registered as a layered role and
      is ALSO written as a top-level unit (the dashboard hit the same thing on 8/17), so keying
@@ -4888,10 +5204,24 @@ function whosOnHTML(iso){
   const placed=new Set();
   const line=sh=>{
     const g=byShift[sh], r=isRole(sh), m=META(sh);
+    /* NOBODY, MUTED. The unit keeps its place in its band so an empty seat is read where the
+       eye already looks for it, but greyed: it is a gap to notice, not a name to read. */
+    if(g.empty)return `<div class="onrow isnobody">
+      <span class="ondot" style="background:var(--line2)"></span>
+      <span class="onshift">${esc(m.label||sh)}</span>
+      <span class="onwho">Nobody</span></div>`;
     return `<div class="onrow${r?' isrole':''}">
       <span class="ondot" style="background:${r?'var(--line2)':m.color}"></span>
       <span class="onshift">${esc(r?((DATA.roles[sh]||{}).label||sh):m.label)}</span>
       <span class="onwho">${g.who.map(x=>esc(fullOf(x))).join(', ')}</span></div>`;
+  };
+  const presLine=x=>{
+    const c=PRESENCE_COLOR[x.value];
+    const sub=((PRESENCE_DEFS||{})[x.name]||{}).sub||'';
+    return `<div class="onrow ispres"${sub?` title="${esc(sub)}"`:''}>
+      <span class="ondot" style="background:${c||'var(--line2)'}"></span>
+      <span class="onshift">${esc(x.name)}</span>
+      <span class="onwho"><span class="prestag${c?'':' off'}"${c?` style="--pc:${c}"`:''}>${esc(x.value)}</span></span></div>`;
   };
   let out='';
   GROUPS.forEach(([title,keys])=>{
@@ -4900,9 +5230,17 @@ function whosOnHTML(iso){
       : Object.keys(byShift).filter(isRole)
           .sort((a,b)=>{const i=roleSeq.indexOf(a),j=roleSeq.indexOf(b);
                         return (i<0?999:i)-(j<0?999:j)||String(a).localeCompare(String(b));});
-    if(!mine.length)return;                       // an empty band is noise, not information
+    /* A presence line goes straight after the last of its site's units in this band, or at the
+       top of the band when none of them is drawn. It is not a key in byShift, so it can never
+       fall into Other and never be mistaken for a unit somebody holds. */
+    const html=mine.map(line);
+    pres.filter(x=>x.band===title).forEach(x=>{
+      let at=-1; mine.forEach((k,i)=>{ if(x.after.includes(k))at=i; });
+      html.splice(at+1,0,presLine(x));
+    });
+    if(!html.length)return;                       // an empty band is noise, not information
     mine.forEach(k=>placed.add(k));
-    out+=`<div class="ongrp">${esc(title)}</div>`+mine.map(line).join('');
+    out+=`<div class="ongrp">${esc(title)}</div>`+html.join('');
   });
   // A unit added to the schedule but not yet to GROUPS must still appear. Silently dropping a
   // shift from "who is on today" is the one failure this screen cannot have.
@@ -5363,8 +5701,15 @@ function renderSched(){
     return;
   }
   if(!ME){
+    /* REPORTS ON A VIEW-ONLY HOME (AB, 2026-11-28: view-only people "can create reports vs can't",
+       seeing Reports on the home view or not). Switched per person on the People page; the
+       capability rides in their signed token, so it shows from their next sign-in. Admins keep
+       theirs on the admin home. */
+    const rptCard=(!isAdmin()&&readOnlyRole()&&canReport())
+      ?`<button class="rptcard" id="vRpt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><div><b>Reports</b><span>Count shifts by people, dates and assignments</span></div></button>`:'';
     if(CAN_SWITCH){ pane.innerHTML=(mayClinicSeg()?schedSegHTML(null):'')
-                                   +provListHTML(); wireProvList(pane); wireSchedWho(); return; }
+                                   +rptCard+provListHTML(); wireProvList(pane); wireSchedWho();
+                    const vr=$('#vRpt'); if(vr)vr.onclick=()=>showReport(); return; }
     pane.innerHTML='<div class="empty" style="margin-top:22px">Choose a provider first.</div>';return;
   }
   const arch=!!(DATA.archive&&DATA.archive.dates&&DATA.archive.dates.length)||!!(DATA.next&&(DATA.next.dates||[]).length);
@@ -5648,7 +5993,7 @@ function save(txt,name,mime){
 let pickSel=new Set(),pickKind='off',pickMonth=0;
 /* ---------- live API: identity, requests, swaps ---------- */
 const API='https://elig-api.vercel.app/api';
-const BUILD='261124.2159';           // shown in the account bar so a stale app is obvious
+const BUILD='261128.2357';           // shown in the account bar so a stale app is obvious
 const TEST_BUILD=false;   // true only on the copy at /test/
 const PH_KEY='phc_pr4QepiHtyMUqSymFZFyH2s2jKesJJEi4sWDjhaKttDN', PH_HOST='https://us.i.posthog.com';
 /* THE POLICY OPENS IN THE APP. A link out from an installed app lands in a separate browser
@@ -6182,7 +6527,7 @@ const isAdmin=()=>!!(SESSION&&SESSION.role==='admin');
    schedule edit with it. She stays read-only and gains one screen.
    Mirrors canReport() in _lib.js. This decides what is DRAWN; the server decides what is allowed,
    and the capability is in the signed token so the browser cannot argue with it. */
-const canReport=()=>!!(SESSION&&(SESSION.role==='admin'||SESSION.reports===true));
+const canReport=()=>!!(SESSION&&SESSION.reports!==false&&(SESSION.role==='admin'||SESSION.reports===true));
 // Who this page is acting FOR. An admin looking at Dr Smith is editing Smith's requests, not
 // their own. The read path already knew this; the write path did not, so a request an admin
 // entered for someone else was silently filed under the ADMIN - the page looked unchanged and
@@ -7480,12 +7825,23 @@ async function paintSignIn(){
     add.disabled=false; add.textContent=was; paintSignIn();
   };
   const off=$('#faceOff');
+  /* TURN OFF ACTUALLY TURNS IT OFF. Two faults, both silent: the devices reply carried no id, so
+     every remove named nothing and was refused; and on somebody else's page (an admin acting for
+     them) it called /passkey, which only ever acts on the CALLER's own account. Errors were
+     swallowed, so it said "turned off" either way. Now: the right door for whose page this is,
+     and the toast says what really happened. */
   if(off)off.onclick=async()=>{
+    off.disabled=true;
+    let failed=0;
     for(const k of keys){
-      try{await api('/passkey',{method:'POST',body:JSON.stringify({action:'remove',id:k.id})});}catch(e){}
+      try{
+        if(onBehalf()) await api('/account',{method:'POST',body:JSON.stringify({action:'removePasskey',person:ME,id:k.id,label:k.label})});
+        else await api('/passkey',{method:'POST',body:JSON.stringify({action:'remove',id:k.id})});
+      }catch(e){ failed++; }
     }
-    try{localStorage.removeItem('ccpsa_passkey');}catch(e){}
-    toast(face+' turned off'); paintSignIn();
+    if(!onBehalf()){ try{localStorage.removeItem('ccpsa_passkey');}catch(e){} }
+    toast(failed?('Could not turn '+face+' off on '+failed+' device'+(failed>1?'s':'')):face+' turned off');
+    paintSignIn();
   };
   const out=$('#devOut');
   if(out)out.onclick=async()=>{
@@ -10889,31 +11245,104 @@ function drawEditLog(){
   });
 }
 
-/* ADD A PROVIDER (Danielle, 2026-10-06). The form files a request and mails Sam, who does the
-   setup - roster, eligibility, contract, access code - and only then sends the login email. An
-   account is a deploy-time fact here, not a row, so the app asks rather than pretends. */
-function openNewProvider(rows){
-  sheet('Add a provider',`
-    <div class="sub" style="margin-top:0">This goes to Sam, who sets the person up and sends their login email. You will see them listed as waiting until then.</div>
-    <div class="fld"><label for="npName">Name</label><input id="npName" placeholder="Last name, as it appears on the schedule" maxlength="80"></div>
-    <div class="fld"><label for="npEmail">Email</label><input id="npEmail" type="email" placeholder="where the login email goes" maxlength="120"></div>
-    <div class="fld"><label for="npRole">Role</label><select class="inp" id="npRole">
-      <option value="doctor">Physician</option><option value="app">APP</option><option value="moonlighter">Moonlighter</option><option value="clinic">Clinic staff (read only)</option></select></div>
-    <div class="fld"><label for="npMirror">Set up like</label><select class="inp" id="npMirror"><option value="">- nobody in particular -</option>${
-      (rows||[]).filter(a=>!a.disabled).map(a=>`<option value="${esc(a.person)}">${esc(fullOf(a.person)||a.person)}</option>`).join('')}</select>
-      <div class="hint">Their shifts, eligibility and settings are copied as the starting point.</div></div>
-    <div class="fld"><label for="npNote">Anything else</label><input id="npNote" placeholder="start date, contract, units…" maxlength="500"></div>
-    <div class="msg" id="npMsg"></div>
-    <div class="btnrow" style="margin-top:12px"><button class="btn pri" id="npGo">Send to Sam</button><button class="btn" id="npX">Cancel</button></div>`, ()=>showAccounts());
-  $('#npX').onclick=()=>showAccounts();
-  $('#npGo').onclick=async()=>{
-    const m=$('#npMsg'); const name=($('#npName').value||'').trim();
-    if(!name){ m.textContent='Give the provider a name.'; m.className='msg on bad'; return; }
-    m.textContent='Sending…'; m.className='msg on';
-    try{ const r=await api('/newprovider',{method:'POST',body:JSON.stringify({name,email:$('#npEmail').value,role:$('#npRole').value,mirror:$('#npMirror').value,note:$('#npNote').value})});
-         toast(r.mailed?'Sent to Sam':'Filed - Sam will see it in the app'); showAccounts(); }
-    catch(e){ m.textContent=e.message||'Could not send'; m.className='msg on bad'; }
-  };
+/* ADD A PROVIDER (Aaron, 2026-11-13: add moonlighters and new hires himself instead of emailing
+   us). This used to file a request for Sam (Danielle, 2026-10-06), because an access code only
+   existed in a deploy-time table. The account is now made on the spot, in the private store, and
+   works at once: the person can enrol, sign in and be offered shifts with no redeploy. What comes
+   back is the code, shown ONCE (the server keeps only its hash), and a welcome email written for
+   the admin to send from their own mail, so a reply reaches somebody who can help. */
+const NP_KINDS=[['physician','Physician'],['partner','Partner'],['moonlighter','Moonlighter'],['app','APP']];
+const NP_KIND_LABEL={'Employed Physician':'Physician','Partner Physician':'Partner','Moonlighter':'Moonlighter',
+                     'APP Provider':'APP','Sleep Physician':'Sleep physician'};
+/* "Set up like" defaults to somebody of the same kind. The app is only ever sent the moon / app
+   bits about a person, never the category (Sam, 2026-09-04), so Physician and Partner share a
+   default; the admin can pick anybody. */
+function npDefaultLike(kind){
+  const ppl=(DATA.people||[]).filter(n=>!((DATA.providers||{})[n]||{}).added);
+  const p=n=>(DATA.providers||{})[n]||{};
+  const pick=kind==='moonlighter'?ppl.find(n=>p(n).moon):kind==='app'?ppl.find(n=>p(n).app)
+            :ppl.find(n=>!p(n).moon&&!p(n).app);
+  return pick||'';
+}
+function npCopy(text,btn,done){
+  const label=btn.textContent;
+  const ok=()=>{ btn.textContent=done||'Copied'; btn.classList.add('npcopied');
+                 setTimeout(()=>{ btn.textContent=label; btn.classList.remove('npcopied'); },1600); };
+  // file:// and some in-app browsers are not a secure context, so never rely on the promise alone.
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(ok,()=>npCopyOld(text)&&ok()); }
+  else if(npCopyOld(text)) ok(); else toast('Could not copy. Select the text and copy it.');
+}
+function npCopyOld(text){
+  try{ const t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly','');
+       t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+       const r=document.execCommand('copy'); t.remove(); return r; }catch(e){ return false; }
+}
+/* THE CODE AND THE EMAIL, once. Leaving this sheet loses the code for good, so Done is the only
+   way out that does not ask first. */
+function showProviderResult(r,isNew){
+  const a=r.account||{}, w=r.welcome||{};
+  const label=a.label||r.person;
+  const what=a.onSchedule===false?(PPL_ROLE_LABEL[a.role]||'Staff'):(NP_KIND_LABEL[a.kind]||'Provider')+(a.role==='admin'?' · Admin':'');
+  /* THE INVITE MAY ALREADY HAVE GONE (People page, 2026-11-20): the server sends it when mail is
+     set up and the admin left "Email them the invite now" on. The code and the text stay below
+     either way, because this is the only time they can be seen. */
+  const sentLine=r.mailed?`<div class="ppsent">Invite email sent to <b>${esc(w.to||a.email||'')}</b>. The code and email are below in case they need them again.</div>`
+    :r.mailConfigured===false?'<div class="ppsent warn">Email isn\'t set up here, so send the invite yourself: copy it below.</div>'
+    :'';
+  sheet(isNew?'Person added':'New access code',`
+    <div class="npdone"><span class="npok" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg></span>
+      <div><b>${esc(label)}</b><span>${esc(what)} · ${isNew?'can set up now':'the old code no longer works'}</span></div></div>
+    ${sentLine}
+    <div class="npcard">
+      <div class="nplbl">Access code</div>
+      <div class="npcoderow"><code class="npcode ph-no-capture" id="npCode">${esc(r.code)}</code>
+        <button class="btn sm" id="npCopyCode">Copy code</button></div>
+      <div class="nphint">You can see it again any time on their page under People.</div>
+    </div>
+    <div class="npcard">
+      <div class="npmhd"><div><div class="nplbl">Welcome email</div><div class="npto">To ${esc(w.to||a.email||'')}</div></div>
+        <button class="btn sm pri" id="npCopyMail">Copy email</button></div>
+      <div class="npsubj">${esc(w.subject||'')}</div>
+      <pre class="npbody ph-no-capture" id="npBody">${esc(w.text||'')}</pre>
+    </div>
+    <div class="btnrow"><button class="btn pri" id="npDone">Done</button></div>`);
+  $('#npCopyCode').onclick=e=>npCopy(r.code,e.currentTarget);
+  $('#npCopyMail').onclick=e=>npCopy('Subject: '+(w.subject||'')+'\n\n'+(w.text||''),e.currentTarget);
+  $('#npDone').onclick=async()=>{ await pplReopen(r.person); };
+}
+async function npReissue(person){
+  const full=fullOf(person)||person;
+  if(!await uiConfirm(`New code for ${full}?`,{detail:'Their current code stops working straight away. Anything already set up with a password is unaffected.',ok:'Make a new code'}))return;
+  try{ const r=await api('/newprovider',{method:'POST',body:JSON.stringify({action:'reissue',person,base:location.origin})});
+       showProviderResult(r,false); }
+  catch(e){ toast(e.message||'Could not make a new code'); }
+}
+/* The providers added in the app, under the account list's search. One line each, and the two
+   things that are only possible here: a new code, and retiring them. */
+function drawAddedProviders(box,list){
+  if(!box)return;
+  if(!list.length){ box.innerHTML=''; return; }
+  const state=a=>a.retired?'<span class="achip">Retired</span>'
+    :a.enrolled?'<span class="achip">Set up</span>':'<span class="achip warn">Waiting to set up</span>';
+  box.innerHTML=`<div class="npsec"><div class="npsechd">Added in the app <span class="n">${list.length}</span></div>
+    <div class="acclist" style="margin-top:6px">${list.map(a=>`
+      <div class="accrow${a.retired?' off':a.enrolled?'':' pending'}">
+        <div class="accmain">
+          <div class="accwho"><b>${esc(a.label||a.person)}</b>
+            <span class="accsub">${esc(NP_KIND_LABEL[a.kind]||'')}${a.likeOf?' · like '+esc(fullOf(a.likeOf)||a.likeOf):''} · added by ${esc(fullOf(a.createdBy)||a.createdBy||'')} ${esc(String(a.createdAt||'').slice(0,10))}</span></div>
+          <div class="accchips">${state(a)}</div>
+        </div>
+        <div class="accact">${a.retired
+          ? `<button class="btn sm" data-nprs="${esc(a.person)}">Restore</button>`
+          : `<button class="btn sm" data-npre="${esc(a.person)}">New code</button>
+             <button class="btn sm quiet" data-nprt="${esc(a.person)}">Retire</button>`}</div>
+      </div>`).join('')}</div></div>`;
+  wireAddedActions(box);
+}
+function wireAddedActions(root){
+  (root||document).querySelectorAll('[data-npre]').forEach(b=>b.onclick=()=>npReissue(b.dataset.npre));
+  (root||document).querySelectorAll('[data-nprt]').forEach(b=>b.onclick=()=>confirmAcct('retire',b.dataset.nprt,true));
+  (root||document).querySelectorAll('[data-nprs]').forEach(b=>b.onclick=()=>confirmAcct('restore',b.dataset.nprs,true));
 }
 
 /* ---------- admin: the full scheduling dashboard, in a frame ---------- */
@@ -11177,10 +11606,13 @@ async function bootApi(){
     // The half-day marks go out with the overlay for the same reason it does: they change what
     // the hero card and the day sheet say, and they have nothing to say to the person record.
     const halfP=loadHalfDays(); halfP.catch(()=>{});
+    // Empty added shifts and the SAH fellow: only the Now board reads them.
+    const nowP=loadNowExtras(); nowP.catch(()=>{});
     const personP=loadPersonData();
     try{ const s=await schedP; applyEdits(s.overrides||[]); }catch(e){ applyEdits([]); }
     await personP;
     await halfP.catch(()=>{});
+    await nowP.catch(()=>{});
     renderNow();                       // the hero may now be a different shift
     if(CUR==='sched')renderSched();
   }else{
@@ -11633,9 +12065,9 @@ function renderAdminHome(){
     <div class="hlinks">
       <button class="btn" id="hDash">Open the dashboard</button>
       <button class="btn" id="hPick">Look at a provider</button>
-      <button class="btn" id="hAcct">Manage access</button>
+      <button class="btn" id="hAcct">People</button>
       <button class="btn" id="hLog">Swap log</button>
-      <button class="btn" id="hRpt">Reports</button>
+      ${canReport()?'<button class="btn" id="hRpt">Reports</button>':''}
       ${isPlanner()?'<button class="btn" id="hPlan">Q2 2027</button>':''}
       <button class="btn gho" id="hRef">Refresh</button>
     </div>`;
@@ -11715,7 +12147,7 @@ function renderAdminHome(){
   $('#hPick').onclick=()=>{ hideAdminHome(); if(ME){boot();markBar('pick');} else togglePicker(); };
   $('#hAcct').onclick=()=>showAccounts();
   $('#hLog').onclick=()=>showSwapLog();
-  $('#hRpt').onclick=()=>showReport();
+  { const hr=$('#hRpt'); if(hr)hr.onclick=()=>showReport(); }
   /* THE Q1 BUTTON LEAVES THE APP (Sam, 2026-09-11: "Q1 2027 button should link out to a new
      crticare vercel link ... We need to keep this completely separate", and again: "the q1 button
      doesnt go to an admin dashboard like thing").
@@ -11963,7 +12395,8 @@ function rptApplyQuarters(){
 function showReport(){
   // Admin only (Sam, 2026-09-03). Guarded here as well as at the button, so a stale page or a
   // console cannot open it.
-  if(ROLE!=='admin'){ toast('Reports are for admins'); return; }
+  // And a view-only account an admin has given reports to (canReport, People page 2026-11-28).
+  if(!canReport()){ toast('Reports are not turned on for your account'); return; }
   // The half-day marks come from the server; without them every clinic reads as a full day.
   if(!Object.keys(HALF).length&&!showReport._half){ showReport._half=true;
     loadHalfDays().then(()=>{ if($('#rpOut'))showReport(); }).catch(()=>{}); }
@@ -12008,8 +12441,8 @@ function showReport(){
             groupUnitsLabel(g)?'<span class="cvn">'+esc(groupUnitsLabel(g))+'</span>':''}${
             g.from?'<span class="cvn">dates</span>':''}</button>`).join('')
         : '<span class="muted sm">None saved yet - pick people and/or assignments above, then save them.</span>'}</div>
-      <div class="btnrow" style="margin:6px 0">
-        <button class="btn" id="rpGrpSave">Save this view…</button></div>
+      ${readOnlyRole()?'':`<div class="btnrow" style="margin:6px 0">
+        <button class="btn" id="rpGrpSave">Save this view…</button></div>`}
       <h2 class="sec">Period</h2>
       <div class="onfilter">
         ${rptQuarters().map(q=>`<button class="onfb${RPT.qs.has(q.id)?' on':''}"
@@ -12320,144 +12753,582 @@ function swapLogPrint(){
    the history survives; the API refuses Aaron Nadon outright and will not act on anything but one
    exact name. The confirmation below is deliberately awkward - password plus the name typed back -
    because the failure that matters is not malice, it is a tired person tapping the wrong row. */
-function acctChips(a){
-  const c=[];
-  if(a.disabled)      c.push('<span class="achip bad">Closed</span>');
-  else if(!a.enrolled)c.push('<span class="achip warn">Not set up</span>');
-  if(a.lockedFor)     c.push(`<span class="achip bad">Locked ${a.lockedFor>90
-                                ?Math.ceil(a.lockedFor/60)+'m':a.lockedFor+'s'}</span>`);
-  else if(a.failedAttempts>=3) c.push(`<span class="achip warn">${a.failedAttempts} failed</span>`);
-  if(a.enrolled&&!a.disabled){
-    if(a.twoFactor) c.push('<span class="achip">2FA</span>');
-    if(a.passkeys)  c.push(`<span class="achip">Face ID${a.passkeys>1?' ×'+a.passkeys:''}</span>`);
+/* People parts: a search icon and choice cards (first written for the swap redesign). */
+const ICON={search:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'};
+function choiceCardsHTML(id,attr,items,cur){
+  return `<div class="ccards" id="${id}" role="radiogroup">${items.map(it=>
+    `<button type="button" role="radio" class="ccard${it.v===cur?' on':''}" aria-checked="${it.v===cur}" data-${attr}="${it.v}">
+       <span class="cci">${it.icon}</span><b>${it.t}</b><span>${it.s}</span></button>`).join('')}</div>`;
+}
+/* ---------- PEOPLE (AB, 2026-11-20) ----------
+   "so admins can really have all the full and complete and intuitive modern functionality to
+   manage all users ... some users are not gonna be doctors on the schedule, they will just be
+   users with certain access."
+
+   One list of everybody who can get in: providers and staff, enrolled or only invited, made by
+   the script or in the app. Tap a person for everything about their access in one place --
+   role, sign-in and security, email, schedule, and the history of who changed what. Replaces
+   "Manage access" (showAccounts, kept as a name so older callers land here).
+
+   Role changes ask for a fresh code (the admin grant), the same as the admin view. 2-step policy
+   is NOT changeable here: who is exempt is a list in source (Sam, 2026-11-19), so this only
+   shows it. */
+const PPL={rows:[],q:'',who:'all',role:'any',status:'any',mfa:'any',tab:'people',divisions:{}};
+const PICON={
+  provider:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
+  admin:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  viewer:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  clinic:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M10 21v-5h4v5M12 9v4M10 11h4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+};
+const PPL_ROLE_LABEL={doctor:'Provider',physician:'Provider',admin:'Admin',viewer:'View only',clinic:'Clinic desk'};
+const PPL_ROLES=[
+  {v:'doctor',icon:PICON.provider,t:'Provider',s:'Their own schedule, swaps and requests'},
+  {v:'admin', icon:PICON.admin,   t:'Admin',   s:'Changes the schedule, approves swaps, manages people'},
+  {v:'viewer',icon:PICON.viewer,  t:'View only',s:'Sees every schedule, changes nothing'},
+  {v:'clinic',icon:PICON.clinic,  t:'Clinic desk',s:'The Clinics tab only, read-only'},
+];
+const pplRole=a=>(a.role==='physician'?'doctor':(a.role||'doctor'));
+const pplName=a=>a.label||fullOf(a.person)||a.person;
+function pplInit(a){ const w=String(pplName(a)).trim().split(/\s+/); return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase(); }
+function pplAvatar(a,cls){ return `<span class="pav r-${pplRole(a)}${cls?' '+cls:''}" aria-hidden="true">${esc(pplInit(a))}</span>`; }
+function pplAgo(iso){
+  if(!iso)return '';
+  const d=(Date.now()-new Date(iso).getTime())/1000;
+  if(d<90)return 'just now'; if(d<3600)return Math.round(d/60)+' min ago';
+  if(d<86400)return Math.round(d/3600)+' h ago'; if(d<86400*21)return Math.round(d/86400)+' d ago';
+  return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+}
+const PPL_ST={active:['Active','ok'],invited:['Invited','warn'],locked:['Locked','bad'],disabled:['Disabled','off']};
+function ppl2step(a){
+  if(a.mfaExempt)return {t:'Not required',s:'exempt',cls:''};
+  if(a.twoFactor)return {t:'On',cls:'ok'};
+  if(pplRole(a)==='admin')return {t:'Off',s:'needed for the admin view',cls:'warn'};
+  return {t:'Off',cls:''};
+}
+/* A FRESH CODE, ASKED FOR ONLY WHEN IT IS NEEDED. Most of the time the 12-hour grant from opening
+   the admin view is already here and nothing is asked. */
+async function pplWithGrant(run){
+  try{ return await run(ADMIN_GRANT); }
+  catch(e){
+    if(!(e.payload&&e.payload.need==='stepup'))throw e;
+    const code=await uiPrompt('Enter your 6-digit code',{detail:'Changing what someone can do needs a fresh code from your authenticator app.',ok:'Continue',placeholder:'000000'});
+    if(!code)throw Object.assign(new Error('Cancelled'),{cancelled:true});
+    const j=await api('/stepup',{method:'POST',body:JSON.stringify({totp:code.trim()})});
+    keepGrant(j.grant);
+    return await run(j.grant);
   }
-  if(a.enrolled&&!a.disabled&&(a.reports||a.role==='admin'))
-    c.push(`<span class="achip">Reports${a.role==='admin'?'':''}</span>`);
-  if(a.protectedAccount) c.push('<span class="achip">Protected</span>');
-  return c.join('');
 }
-async function showAccounts(){
-  sheet('Manage access','<div class="empty">Loading…</div>');
-  let rows=[];
+async function pplLoad(){
+  const j=await api('/account',{method:'POST',body:JSON.stringify({action:'accounts'})});
+  // status is worked out by the server; derived here too so an API from before 2026-11-20 still
+  // sorts the locked-out person to the top.
+  PPL.rows=(j.accounts||[]).map(a=>({...a,status:a.status||(a.disabled?'disabled'
+    :(a.lockedFor||(a.failedAttempts||0)>=3)?'locked':a.enrolled?'active':'invited')}));
+  PPL.divisions=j.divisions||{};
+}
+async function showPeople(){
+  sheet('People','<div class="empty">Loading…</div>');
+  $('#sheet').classList.add('tall');
+  try{ await pplLoad(); }
+  catch(e){ $('#sheetBd').innerHTML=`<div class="empty">${esc(e.message||'Could not load people')}</div>`; return; }
+  drawPeople();
+}
+function showAccounts(){ return showPeople(); }
+function pplBackToList(){ sheet('People',''); $('#sheet').classList.add('tall'); drawPeople(); }
+/* EVERYTHING THAT HAPPENED TO ANYONE'S ACCESS, newest first (AB, 2026-11-28: "a super simplistic
+   modern timeline of anything people related"). One sentence per entry, read from the same audit
+   log each person's own History reads; grouped under Today / Yesterday / a date. */
+const pplWho=p=>{ const r=PPL.rows.find(x=>x.person===p); return (r&&pplName(r))||fullOf(p)||p||'Someone'; };
+const PPL_LINE={
+  role:(e,T)=>`changed ${T}'s role from ${esc(PPL_ROLE_LABEL[(e.before||{}).role]||'?')} to <b>${esc(PPL_ROLE_LABEL[(e.after||{}).role]||'?')}</b>`,
+  create:(e,T)=>`added ${T} as ${esc(PPL_ROLE_LABEL[(e.after||{}).role]||'a provider')}`,
+  invite:(e,T)=>`Invite email sent to ${T}`,
+  newCode:(e,T)=>`made a new access code for ${T}`,
+  viewCode:(e,T)=>`viewed ${T}'s access code`,
+  disable:(e,T)=>`disabled ${T}'s account`,
+  enable:(e,T)=>`re-enabled ${T}'s account`,
+  clear2fa:(e,T)=>`turned off two-step for ${T}`,
+  twoStepOff:(e,T)=>`turned off two-step for ${T}`,
+  twoStepOn:(e,T)=>`turned on two-step for ${T}`,
+  reenrol:(e,T)=>`reset ${T}'s sign-in`,
+  unlock:(e,T)=>`unlocked ${T}`,
+  reports:(e,T)=>(e.after||{}).reports?`let ${T} create reports`:`stopped ${T} creating reports`,
+  email:(e,T)=>`changed ${T}'s email to ${esc((e.after||{}).email||'')}`,
+  removePasskey:(e,T)=>`removed a Face ID device from ${T}`,
+  signOutEverywhere:(e,T)=>`signed ${T} out everywhere`,
+};
+function pplLine(e){
+  // One entry with no single person: access codes brought in from the script's file.
+  if(e.action==='importCodes'){ const n=(e.after||{}).count||0;
+    return `<b>${esc(e.by||'Scheduling Wizard')}</b> added ${n} access code${n===1?'':'s'} to people's pages`; }
+  const T=`<b>${esc(pplWho(e.target))}</b>`;
+  const f=PPL_LINE[e.action];
+  // Invites go out by themselves, so the line names the email, not a person who sent it.
+  if(e.action==='invite')return f(e,T);
+  return `<b>${esc(pplWho(e.by))}</b> ${f?f(e,T):esc(e.action)+' '+T}`;
+}
+function pplDay(iso){
+  const d=new Date(iso), t=new Date(); const k=x=>x.toDateString();
+  if(k(d)===k(t))return 'Today';
+  const y=new Date(t); y.setDate(t.getDate()-1); if(k(d)===k(y))return 'Yesterday';
+  return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:d.getFullYear()===t.getFullYear()?undefined:'numeric'});
+}
+function pplTimeline(entries){
+  let day='', out='';
+  for(const e of entries){
+    const d=pplDay(e.at); if(d!==day){ day=d; out+=`<div class="phday">${esc(d)}</div>`; }
+    const by={person:e.by,label:pplWho(e.by),role:(PPL.rows.find(r=>r.person===e.by)||{}).role||'admin'};
+    out+=`<div class="phrow">${pplAvatar(by)}<div class="phtxt">${pplLine(e)}<span class="phtime">${esc(new Date(e.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</span></div></div>`;
+  }
+  return out;
+}
+async function drawPeopleHistory(box){
+  box.innerHTML='<div class="ppempty">Loading…</div>';
   try{
-    const j=await api('/account',{method:'POST',body:JSON.stringify({action:'accounts'})});
-    rows=j.accounts||[];
-  }catch(e){ $('#sheetBd').innerHTML=`<div class="empty">${esc(e.message||'Could not load accounts')}</div>`; return; }
-
-  // Filter state lives out here so a redraw after an action does not throw you back to the top
-  // of 65 names - which is where you were when somebody phoned.
-  let q='', tab='all';
-  const needsAttention=a=>!!a.lockedFor||a.failedAttempts>=3;
-  const pending=a=>!a.enrolled&&!a.disabled;
-  const draw=()=>{
-    const locked=rows.filter(needsAttention).length;
-    const notset=rows.filter(pending).length;
-    const closed=rows.filter(a=>a.disabled).length;
-    const match=a=>{
-      if(tab==='locked'&&!needsAttention(a))return false;
-      if(tab==='pending'&&!pending(a))return false;
-      if(tab==='closed'&&!a.disabled)return false;
-      if(!q)return true;
-      const t=(fullOf(a.person)||a.person)+' '+a.person+' '+(a.email||'');
-      return t.toLowerCase().includes(q);
-    };
-    // Whoever needs something first, then whoever has not started, then everyone else. A list
-    // sorted purely alphabetically buries the one person you opened this to find.
-    const shown=rows.filter(match).sort((x,y)=>
-      (needsAttention(y)-needsAttention(x))||(pending(y)-pending(x))||
-      (x.disabled-y.disabled)||
-      String(fullOf(x.person)||x.person).localeCompare(String(fullOf(y.person)||y.person)));
-    const tabBtn=(k,label,n)=>`<button class="acctab${tab===k?' on':''}" data-tab="${k}"
-      role="tab" aria-selected="${tab===k}"${n===0&&k!=='all'?' disabled':''}>${label}${
-      n!=null?`<span class="n">${n}</span>`:''}</button>`;
-    $('#sheetBd').innerHTML=`
-      <div class="note">${rows.length} account${rows.length===1?'':'s'}.
-        Closing an account can be undone; it is not a delete.</div>
-      <div class="btnrow" style="margin:8px 0 0"><button class="btn" id="accNew">Add a provider…</button></div>
-      <div id="accPending"></div>
-      <div class="accsearch">
-        <svg class="mag" viewBox="0 0 20 20" aria-hidden="true" fill="none"
-             stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-          <circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.7 12.7 17 17"/></svg>
-        <input id="accQ" placeholder="Find a name or email" aria-label="Find a name or email"
-               autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(q)}">
-        ${q?'<button class="clr" id="accClr" aria-label="Clear search">×</button>':''}
-      </div>
-      <div class="acctabs" role="tablist">${tabBtn('all','All',rows.length)}${
-        tabBtn('locked','Locked out',locked)}${tabBtn('pending','Never set up',notset)}${
-        tabBtn('closed','Closed',closed)}</div>
-      <div class="acclist">${shown.length?shown.map(a=>`
-        <div class="accrow${a.disabled?' off':needsAttention(a)?' needs':pending(a)?' pending':''}">
-          <div class="accmain">
-            <div class="accwho"><b>${esc(fullOf(a.person)||a.person)}</b>
-              <span class="accsub">${esc(a.email||'no email on file')}</span></div>
-            <div class="accchips">${acctChips(a)}</div>
-          </div>
-          <div class="accact">${a.protectedAccount
-            ? '<span class="accnote">Cannot be changed here.</span>'
-            : [ a.lockedFor||a.failedAttempts ? `<button class="btn sm pri" data-un="${esc(a.person)}">Unlock</button>`:'',
-                /* REPORTS IS A CAPABILITY, NOT A ROLE, so it is a toggle on the row rather than a
-                   fifth role. Admins are not offered it: they have it implicitly and a button
-                   that cannot change anything is worse than no button. Closed accounts are not
-                   offered it either - grant it to somebody who cannot sign in and nothing
-                   happens, visibly. */
-                (!a.disabled&&a.role!=='admin')
-                  ? `<button class="btn sm${a.reports?' quiet':''}" data-rp="${esc(a.person)}"
-                       data-on="${a.reports?'0':'1'}">${a.reports?'Remove reports':'Give reports'}</button>`:'',
-                a.disabled ? `<button class="btn sm" data-rs="${esc(a.person)}">Reopen</button>`
-                           : `<button class="btn sm" data-re="${esc(a.person)}">Reset sign-in</button>
-                              <button class="btn sm quiet" data-rt="${esc(a.person)}" title="Close account">Close</button>`
-              ].filter(Boolean).join('')}</div>
-        </div>`).join(''):`<div class="accnone">Nobody matches${q?` “${esc(q)}”`:''}.</div>`}</div>`;
-
-    const nb=$('#accNew'); if(nb)nb.onclick=()=>openNewProvider(rows);
-    api('/newprovider').then(r=>{ const box=$('#accPending'); if(!box||!(r.requests||[]).length)return;
-      box.innerHTML='<div class="note" style="margin-top:8px"><b>Waiting for setup:</b> '+r.requests.map(x=>esc(x.name)+' <span class="muted sm">(asked by '+esc(x.by)+', '+esc(String(x.at).slice(0,10))+')</span> <button class="lnk" data-npdone="'+esc(x.id)+'">set up</button>').join(' · ')+'</div>';
-      $$('[data-npdone]').forEach(b=>b.onclick=async()=>{ if(!await uiConfirm('Mark this provider as set up?',{detail:'It leaves the waiting list.',ok:'Mark set up'}))return;
-        try{ await api('/newprovider',{method:'PATCH',body:JSON.stringify({id:b.dataset.npdone,done:true})}); toast('Marked set up'); showAccounts(); }catch(e){toast(e.message);} }); }).catch(()=>{});
-    const qi=$('#accQ');
-    if(qi){ qi.oninput=()=>{ q=qi.value.trim().toLowerCase(); const at=qi.selectionStart;
-                             draw(); const n=$('#accQ'); if(n){n.focus(); try{n.setSelectionRange(at,at);}catch(e){}} }; }
-    const clr=$('#accClr');
-    if(clr) clr.onclick=()=>{ q=''; draw(); const n=$('#accQ'); if(n)n.focus(); };
-    $$('[data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
-
-    const reload=async()=>{
-      const j=await api('/account',{method:'POST',body:JSON.stringify({action:'accounts'})});
-      rows=j.accounts||[]; draw();
-    };
-    // Unlock is the one action with nothing to confirm: it only ever gives access back, and the
-    // person it helps is usually on the phone waiting.
-    $$('[data-un]').forEach(b=>b.onclick=async()=>{
-      b.disabled=true;
-      try{ const j=await api('/account',{method:'POST',
-             body:JSON.stringify({action:'unlock',person:b.dataset.un})});
-           toast(`Unlocked${j.clearedAttempts?` - cleared ${j.clearedAttempts} attempts`:''}`);
-           await reload(); }
-      catch(e){ toast(e.message||'Could not unlock'); b.disabled=false; }
-    });
-    /* Granting needs no confirmation - it adds one read-only screen and is undone by the same
-       button. Withdrawing does not either: it takes away a report, not access to the app. Both
-       say the one thing that is genuinely surprising, which is that it lands at their NEXT sign
-       in: the capability is baked into the signed token, so "I granted it and she still cannot
-       see it" is otherwise a support call. */
-    $$('[data-rp]').forEach(b=>b.onclick=async()=>{
-      b.disabled=true; const on=b.dataset.on==='1';
-      try{ await api('/account',{method:'POST',
-             body:JSON.stringify({action:'reports',person:b.dataset.rp,on})});
-           toast(`${on?'Reports on':'Reports off'} for ${fullOf(b.dataset.rp)||b.dataset.rp} - takes effect at their next sign-in`);
-           await reload(); }
-      catch(e){ toast(e.message||'Could not change reports'); b.disabled=false; }
-    });
-    $$('[data-rs]').forEach(b=>b.onclick=()=>confirmAcct('restore',b.dataset.rs));
-    $$('[data-re]').forEach(b=>b.onclick=()=>confirmAcct('reenrol',b.dataset.re));
-    $$('[data-rt]').forEach(b=>b.onclick=()=>confirmAcct('retire', b.dataset.rt));
-  };
-  draw();
+    const j=await api('/account',{method:'POST',body:JSON.stringify({action:'audit'})});
+    if(!box.isConnected)return;
+    const es=(j.entries||[]).filter(e=>e&&e.at);
+    box.innerHTML=es.length?`<div class="phall">${pplTimeline(es)}</div>`
+      :'<div class="ppempty">Nothing yet. Every change to someone\'s access will show here.</div>';
+  }catch(e){ if(box.isConnected)box.innerHTML='<div class="ppempty">Could not load the history.</div>'; }
 }
+async function pplReopen(person){
+  try{ await pplLoad(); }catch(e){}
+  if(person&&PPL.rows.some(r=>r.person===person))openPerson(person); else pplBackToList();
+}
+function drawPeople(){
+  const rows=PPL.rows;
+  const sched=rows.filter(a=>a.onSchedule).length;
+  const match=a=>{
+    if(PPL.who==='schedule'&&!a.onSchedule)return false;
+    if(PPL.who==='staff'&&a.onSchedule)return false;
+    if(PPL.role!=='any'&&pplRole(a)!==PPL.role)return false;
+    if(PPL.status!=='any'&&a.status!==PPL.status)return false;
+    if(PPL.mfa==='on'&&!a.twoFactor)return false;
+    if(PPL.mfa==='off'&&(a.twoFactor||a.mfaExempt))return false;
+    if(PPL.q){ const t=(pplName(a)+' '+a.person+' '+(a.email||'')).toLowerCase(); if(!t.includes(PPL.q))return false; }
+    return true;
+  };
+  // Whoever needs something first (locked, then not set up), then everyone by name.
+  const rank={locked:0,invited:1,active:2,disabled:3};
+  const shown=rows.filter(match).sort((x,y)=>(rank[x.status]-rank[y.status])
+    ||String(pplName(x)).localeCompare(String(pplName(y))));
+  const n=k=>rows.filter(a=>a.status===k).length;
+  const sel=(id,cur,opts)=>`<label class="pplsel${cur!==opts[0][0]?' on':''}"><select id="${id}" aria-label="${esc(opts[0][1])}">${
+    opts.map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const row=a=>{
+    const [sl,sc]=PPL_ST[a.status]||['',''];
+    const seen=a.status==='invited'?'Not set up yet'
+      :a.status==='disabled'?('Disabled'+(a.disabledAt?' '+pplAgo(a.disabledAt):''))
+      :a.lastLogin?'Signed in '+pplAgo(a.lastLogin):'Never signed in';
+    return `<button type="button" class="pplrow st-${a.status}" data-pp="${esc(a.person)}">
+      ${pplAvatar(a)}
+      <span class="pplmain"><b>${esc(pplName(a))}${a.protectedAccount?` <i class="pplk" title="Protected">${PICON.lock}</i>`:''}</b>
+        <span>${esc(a.email||'No email on file')}</span><span class="pplseen">${esc(seen)}</span></span>
+      <span class="pplside"><span class="prole r-${pplRole(a)}">${esc(PPL_ROLE_LABEL[pplRole(a)]||a.role)}</span>${
+        a.status!=='active'?`<span class="pstat ${sc}">${esc(sl)}</span>`:''}</span>
+      <i class="pplchev">${PICON.chev}</i></button>`;
+  };
+  const tabs=`<div class="ppltabs" role="tablist">${[['people','People'],['history','History']].map(([k,l])=>
+    `<button type="button" role="tab" data-pt="${k}" aria-selected="${PPL.tab===k}"${PPL.tab===k?' class="on"':''}>${l}</button>`).join('')}</div>`;
+  const head=`
+    <div class="pplhd"><div class="pplcount"><b>${rows.length} ${rows.length===1?'person':'people'}</b>
+      <span>${sched} on the schedule · ${rows.length-sched} staff${n('invited')?` · ${n('invited')} not set up`:''}${n('locked')?` · <em>${n('locked')} locked</em>`:''}</span></div>
+      <button class="btn pri pplAdd" id="pplAdd">${PICON.plus}<span>Add person</span></button></div>${tabs}`;
+  const wireHead=()=>{
+    $('#pplAdd').onclick=()=>openAddPerson();
+    $$('[data-pt]').forEach(b=>b.onclick=()=>{ if(PPL.tab===b.dataset.pt)return; PPL.tab=b.dataset.pt; drawPeople(); });
+  };
+  if(PPL.tab==='history'){
+    $('#sheetBd').innerHTML=head+'<div id="pplHistAll"></div>';
+    wireHead(); drawPeopleHistory($('#pplHistAll')); return;
+  }
+  $('#sheetBd').innerHTML=`${head}
+    <label class="srch pplq">${ICON.search}<input id="pplQ" placeholder="Search name or email" aria-label="Search name or email"
+      autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(PPL.q)}"></label>
+    <div class="pplf">
+      ${sel('pfWho',PPL.who,[['all','Everyone'],['schedule','On the schedule'],['staff','Staff']])}
+      ${sel('pfRole',PPL.role,[['any','Any role'],['doctor','Provider'],['admin','Admin'],['viewer','View only'],['clinic','Clinic desk']])}
+      ${sel('pfSt',PPL.status,[['any','Any status'],['active','Active'],['invited','Not set up'],['locked','Locked'],['disabled','Disabled']])}
+      ${sel('pfMfa',PPL.mfa,[['any','2-step: any'],['on','2-step on'],['off','2-step off']])}
+    </div>
+    <div class="ppllist">${shown.length?shown.map(row).join('')
+      :`<div class="accnone">Nobody matches${PPL.q?` “${esc(PPL.q)}”`:''}.</div>`}</div>`;
+  wireHead();
+  const qi=$('#pplQ');
+  qi.oninput=()=>{ PPL.q=qi.value.trim().toLowerCase(); const at=qi.selectionStart; drawPeople();
+    const n2=$('#pplQ'); if(n2){ n2.focus(); try{ n2.setSelectionRange(at,at); }catch(e){} } };
+  [['pfWho','who'],['pfRole','role'],['pfSt','status'],['pfMfa','mfa']].forEach(([id,k])=>{
+    const s=$('#'+id); if(s)s.onchange=()=>{ PPL[k]=s.value; drawPeople(); }; });
+  $$('[data-pp]').forEach(b=>b.onclick=()=>openPerson(b.dataset.pp));
+}
+
+const PPL_ACT={
+  role:e=>`changed the role from ${PPL_ROLE_LABEL[(e.before||{}).role]||'?'} to ${PPL_ROLE_LABEL[(e.after||{}).role]||'?'}`,
+  create:e=>`added them as ${PPL_ROLE_LABEL[(e.after||{}).role]||'a provider'}`,
+  invite:e=>`Invite email sent to ${(e.after||{}).to||'them'}`,
+  newCode:()=>'issued a new access code', disable:()=>'disabled the account', enable:()=>'re-enabled the account',
+  clear2fa:()=>'removed 2-step sign-in', reenrol:()=>'reset their sign-in', unlock:()=>'unlocked the account',
+  reports:e=>(e.after||{}).reports?'gave report access':'removed report access',
+  email:e=>`changed the email to ${(e.after||{}).email||''}`,
+  removePasskey:()=>'removed a Face ID device', signOutEverywhere:()=>'signed out all their devices',
+};
+async function pplHistory(person){
+  const box=$('#ppHist'); if(!box)return;
+  try{
+    const j=await api('/account',{method:'POST',body:JSON.stringify({action:'audit',person})});
+    const es=(j.entries||[]).filter(e=>e.target===person);
+    if(!box.isConnected)return;
+    box.innerHTML=es.length?`<div class="phall">${pplTimeline(es)}</div>`
+      :'<div class="ppempty">No changes recorded yet. Changes made from here on are listed.</div>';
+  }catch(e){ if(box.isConnected)box.innerHTML='<div class="ppempty">Could not load the history.</div>'; }
+}
+
+const PPI={
+  eye:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  hide:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+};
+/* Copy with a tick, the same fallbacks npCopy uses, without changing the button's text. */
+function ppCopyIcon(btn,text,back){
+  const ok=()=>{ btn.innerHTML=PPI.ok; btn.classList.add('done'); setTimeout(()=>{ btn.innerHTML=back||PPI.copy; btn.classList.remove('done'); },1500); };
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(ok,()=>npCopyOld(text)&&ok());
+  else if(npCopyOld(text)) ok(); else toast('Could not copy. Select the text and copy it.');
+}
+function openPerson(person){
+  const a=PPL.rows.find(r=>r.person===person); if(!a)return pplBackToList();
+  const me=SESSION&&SESSION.person, self=a.person===me;
+  const locked=a.protectedAccount||a.sharedDesk;
+  const role=pplRole(a), st=PPL_ST[a.status]||['',''], two=ppl2step(a);
+  const kind=NP_KIND_LABEL[a.kind]||'';
+  const canRole=!locked&&!self;
+  const setrow=(k,v,act)=>`<div class="pprow"><span class="ppk">${k}</span><span class="ppv">${v}</span>${act?`<span class="ppa">${act}</span>`:''}</div>`;
+  const statusText=a.status==='active'?(a.lastLogin?'Active · signed in '+esc(pplAgo(a.lastLogin)):'Active')
+    :a.status==='invited'?'Invited · has not set up yet'
+    :a.status==='locked'?`Locked${a.lockedFor?' for '+(a.lockedFor>90?Math.ceil(a.lockedFor/60)+' min':a.lockedFor+' s'):''} after ${a.failedAttempts||'several'} failed attempts`
+    :`Disabled${a.disabledBy?' by '+esc(fullOf(a.disabledBy)||a.disabledBy):''}${a.disabledAt?' · '+esc(pplAgo(a.disabledAt)):''}`;
+  const devs=(a.devices||[]);
+  const enrolled=!!a.enrolled;
+  const body=`
+    <div class="pphead">${pplAvatar(a,'plg')}<div class="pphw"><b>${esc(pplName(a))}</b>
+      <span>${esc(a.email||'No email on file')}</span>
+      <div class="ppchips"><span class="prole r-${role}">${esc(PPL_ROLE_LABEL[role]||role)}</span>
+        <span class="pstat ${st[1]}">${esc(st[0])}</span>
+        <span class="pstat">${a.onSchedule?'On the schedule'+(kind?' · '+esc(kind):''):'Staff'}</span></div></div></div>
+    ${a.protectedAccount?`<div class="pplock">${PICON.lock}<span>Aaron's account can't be changed here. It holds the only copy of his password and authenticator, and none of it can be restored.</span></div>`:''}
+    ${a.sharedDesk?`<div class="pplock">${PICON.lock}<span>This is a shared login, one password for everyone at the desk. It stays read-only and can't change role. Add a named <b>Clinic desk</b> account for a person instead.</span></div>`:''}
+
+    <section class="ppsec"><h4>Access</h4>
+      ${choiceCardsHTML('ppRole','prole',PPL_ROLES,role)}
+      ${self?'<div class="pphint">You can\'t change your own role. Another admin can.</div>':''}
+      <div class="ppconfirm" id="ppRoleBar" hidden><span id="ppRoleSay"></span>
+        <div class="ppcb"><button class="btn gho" id="ppRoleNo">Cancel</button><button class="btn pri" id="ppRoleGo">Change role</button></div></div>
+      ${(!locked&&role==='admin'&&canRole&&a.status!=='disabled')?`<button class="btn sm warnbtn" id="ppUnadmin" style="width:auto;margin-top:10px">Remove admin access</button>`:''}
+      ${(a.status!=='disabled')?`<div class="pprow" style="border-top:0;margin-top:6px"><span class="ppv"><b>Can create reports</b><span class="muted" style="font-size:12.5px">${
+        enrolled?'Reports shows on their home screen. Takes effect next time they sign in.':'Available once they have set up their account.'}</span></span>
+        <span class="ppa"><label class="tgl" style="margin:0"><input type="checkbox" id="ppRep"${a.reports?' checked':''}${enrolled?'':' disabled'}><span class="tglk"></span></label></span></div>`:''}
+    </section>
+
+    <section class="ppsec"><h4>Sign-in and security</h4>
+      ${setrow('Status',statusText,a.status==='locked'&&!locked?'<button class="btn sm pri" id="ppUnlock">Unlock</button>':'')}
+      ${setrow('2-step sign-in',
+          `<b class="${a.twoFactor?'ok':a.mfaRequired?'warn':''}">${a.twoFactor?(a.mfaRequired?'On · required':'On'):a.mfaRequired?'Required':a.mfaExempt?'Off · exempt':'Off'}</b><span class="muted" style="font-size:12px">${
+              a.twoFactor?(a.mfaRequired?'They can\'t switch it off themselves.':'They set it up themselves.')
+              :a.mfaRequired?'They set it up the next time they sign in.'
+              :a.mfaExempt?'Not asked for a code. Turning this on makes it required.'
+              :(role==='admin'?'Needed for the admin view.':'Signs in with email and password.')}</span>`,
+        /* EVERYBODY (AB, 2026-11-28: admins get full flexibility), Nadon, yourself, the shared desk
+           and the exempt included. The server still wants the 6-digit admin code for each change. */
+        `<label class="tgl" style="margin:0" aria-label="2-step sign-in"><input type="checkbox" id="pp2s"${(a.twoFactor||a.mfaRequired)?' checked':''}><span class="tglk"></span></label>`)}
+      ${setrow('Face ID',devs.length?devs.map(d=>`<span class="ppdev">${esc(d.label||'Face ID')}${d.lastUsed?` <span class="muted">used ${esc(pplAgo(d.lastUsed))}</span>`:''}${
+          !locked?` <button class="lnk" data-pdev="${esc(d.id||'')}" data-plab="${esc(d.label||'')}">Remove</button>`:''}</span>`).join(''):'<span class="muted">None</span>')}
+      ${a.recoveryLeft&&enrolled?setrow('Recovery codes',`${a.recoveryLeft} left`):''}
+      ${!locked?`<div class="ppbtns">
+        ${enrolled?'<button class="btn sm" id="ppOut">Sign out everywhere</button>':''}
+        ${enrolled&&!self?'<button class="btn sm" id="ppReset">Reset sign-in</button>':''}
+      </div>`:''}
+    </section>
+
+    ${`<section class="ppsec"><h4>Access code</h4>
+      ${a.enrolled?setrow('Code','<span class="muted">Already set up. They sign in with their email and password, so the code is no longer shown.</span>')
+      :a.codeOnFile?setrow('Code',`<span class="ppsecret masked" id="ppCodeV">••••••••••••</span>`,
+          `<span class="ppicons"><button type="button" class="ppib" id="ppCodeShow" aria-label="Show code">${PPI.eye}</button><button type="button" class="ppib" id="ppCodeCopy" aria-label="Copy code">${PPI.copy}</button></span>`)
+        :setrow('Code',`<span class="muted">${a.addedInApp?'Not on file. Make a new one to see it here.':'Not on file yet.'}</span>`)}
+      ${(a.codeOnFile&&!a.enrolled)?setrow('Invite email',`<span class="muted" id="ppMailSay">Hidden</span>`,
+          `<span class="ppicons"><button type="button" class="ppib" id="ppMailShow" aria-label="Show invite email">${PPI.eye}</button><button type="button" class="ppib" id="ppMailCopy" aria-label="Copy invite email">${PPI.copy}</button></span>`)
+          +'<pre class="ppmail ph-no-capture" id="ppMail" hidden></pre>':''}
+      ${(!locked&&a.addedInApp&&a.status!=='disabled')?'<button class="lnk ppsm" id="ppCode">Make a new code</button>':''}
+    </section>`}
+
+    <section class="ppsec"><h4>Contact</h4>
+      ${setrow('Email',esc(a.email||'None on file'),(enrolled&&!locked)?'<button class="btn sm" id="ppEmail">Change</button>':'')}
+    </section>
+
+    <section class="ppsec"><h4>Schedule</h4>
+      ${setrow('On the schedule',a.onSchedule?('Yes'+(kind?' · '+esc(kind):'')):'No')}
+      ${a.addedInApp&&a.createdBy?setrow('Added',`by ${esc(fullOf(a.createdBy)||a.createdBy)}${a.createdAt?' · '+esc(pplAgo(a.createdAt)):''}`):''}
+    </section>
+
+    <section class="ppsec"><h4>History</h4><div id="ppHist" class="pphist"><div class="ppempty">Loading…</div></div></section>
+
+    ${(!locked&&!self&&(enrolled||a.addedInApp))?`<section class="ppsec ppdanger">
+      ${a.status==='disabled'
+        ?'<button class="btn" id="ppEnable">Re-enable account</button>'
+        :'<button class="btn warnbtn" id="ppDisable">Disable account</button><div class="pphint">They can\'t sign in until an admin re-enables them. Nothing is deleted.</div>'}
+    </section>`:''}`;
+  sheet(pplName(a),body,pplBackToList);
+  $('#sheet').classList.add('tall');
+
+  // ---- role ----
+  let want=role;
+  const bar=$('#ppRoleBar');
+  $$('#ppRole [data-prole]').forEach(b=>{
+    if(!canRole){ b.disabled=true; b.classList.add('ro'); return; }
+    b.onclick=()=>{
+      want=b.dataset.prole;
+      $$('#ppRole [data-prole]').forEach(x=>{ const on=x.dataset.prole===want; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); });
+      bar.hidden=(want===role);
+      $('#ppRoleSay').innerHTML=`Change <b>${esc(pplName(a))}</b> from ${esc(PPL_ROLE_LABEL[role])} to <b>${esc(PPL_ROLE_LABEL[want])}</b>?${
+        want==='admin'?' Other admins are told.':''}${a.enrolled?' They\'ll need to open the app again for it to apply.':''}`;
+    };
+  });
+  const roNo=$('#ppRoleNo'); if(roNo)roNo.onclick=()=>openPerson(person);
+  const roGo=$('#ppRoleGo');
+  if(roGo)roGo.onclick=async()=>{
+    roGo.disabled=true; roGo.textContent='Saving…';
+    try{
+      await pplWithGrant(g=>api('/account',{method:'POST',body:JSON.stringify({action:'role',person,role:want,grant:g})}));
+      toast(`${pplName(a)} is now ${PPL_ROLE_LABEL[want]}`); await pplReopen(person);
+    }catch(e){ if(!e.cancelled)toast(e.message||'Could not change the role'); roGo.disabled=false; roGo.textContent='Change role'; }
+  };
+  // ---- reports ----
+  const rep=$('#ppRep');
+  if(rep)rep.onchange=async()=>{
+    try{ await api('/account',{method:'POST',body:JSON.stringify({action:'reports',person,on:rep.checked})});
+         toast(rep.checked?'Reports on, from their next sign-in':'Reports off, from their next sign-in'); await pplReopen(person); }
+    catch(e){ rep.checked=!rep.checked; toast(e.message||'Could not change reports'); }
+  };
+  // ---- remove admin access: back to provider if they work shifts, otherwise view only ----
+  const ua=$('#ppUnadmin');
+  if(ua)ua.onclick=async()=>{
+    const to=a.onSchedule?'doctor':'viewer';
+    if(!await uiConfirm(`Remove ${pplName(a)}'s admin access?`,{detail:`They become ${PPL_ROLE_LABEL[to]} and lose the admin view and the People page. Their devices are signed out so it applies straight away.`,ok:'Remove admin access',danger:true}))return;
+    ua.disabled=true;
+    try{ await pplWithGrant(g=>api('/account',{method:'POST',body:JSON.stringify({action:'role',person,role:to,grant:g})}));
+         toast(`${pplName(a)} is no longer an admin`); await pplReopen(person); }
+    catch(e){ if(!e.cancelled)toast(e.message||'Could not change their access'); ua.disabled=false; }
+  };
+  // ---- 2-step on/off ----
+  const s2=$('#pp2s');
+  if(s2)s2.onchange=async()=>{
+    const on=s2.checked;
+    const who=self?'your':pplName(a)+'\'s';
+    const ok=await uiConfirm(on?`Turn on two-step for ${self?'yourself':pplName(a)}?`:`Turn off two-step for ${self?'yourself':pplName(a)}?`,{
+      detail:on?((a.twoFactor?'It stays on, and can no longer be switched off from the Account sheet.'
+                   :'An authenticator app has to be set up at the next sign-in, with no way to skip it.')
+                 +(a.mfaExempt?' The exemption from two-step stops applying.':''))
+               :(a.twoFactor?`This removes ${who} authenticator and backup codes. To use two-step again it has to be set up from scratch.`
+                   :'It is no longer required. Sign-in is email and password.'),
+      ok:on?'Turn on':'Turn off',danger:!on});
+    if(!ok){ s2.checked=!on; return; }
+    s2.disabled=true;
+    try{ const j=await pplWithGrant(g=>api('/account',{method:'POST',body:JSON.stringify({action:'set2fa',person,on,grant:g})}));
+         toast(j.note||(on?'Two-step on':'Two-step off')); await pplReopen(person); }
+    catch(e){ s2.checked=!on; s2.disabled=false; if(!e.cancelled)toast(e.message||'Could not change two-step'); }
+  };
+  // ---- access code and invite: fetched only when asked, and each read is logged ----
+  // One read per visit to the page, shared by every button that needs it: each read is logged.
+  let secretP=null;
+  const getSecret=()=>{ if(!secretP)secretP=api('/account',{method:'POST',body:JSON.stringify({action:'code',person,base:location.origin})})
+      .then(j=>{ if(!j.code)throw new Error('No code on file. Make a new one.'); return j; })
+      .catch(e=>{ secretP=null; throw e; });
+    return secretP; };
+  const cs=$('#ppCodeShow'), cv=$('#ppCodeV');
+  if(cs)cs.onclick=async()=>{
+    if(!cv.classList.contains('masked')){ cv.textContent='••••••••••••'; cv.classList.add('masked'); cs.innerHTML=PPI.eye; cs.setAttribute('aria-label','Show code'); return; }
+    try{ const j=await getSecret(); cv.textContent=j.code; cv.classList.remove('masked'); cs.innerHTML=PPI.hide; cs.setAttribute('aria-label','Hide code'); }
+    catch(e){ toast(e.message||'Could not load the code'); } };
+  const cc=$('#ppCodeCopy');
+  if(cc)cc.onclick=async()=>{ try{ const j=await getSecret(); ppCopyIcon(cc,j.code); }catch(e){ toast(e.message||'Could not load the code'); } };
+  const mailText=j=>'Subject: '+((j.welcome||{}).subject||'')+'\n\n'+((j.welcome||{}).text||'');
+  const ms=$('#ppMailShow'), mb=$('#ppMail');
+  if(ms)ms.onclick=async()=>{
+    if(!mb.hidden){ mb.hidden=true; ms.innerHTML=PPI.eye; $('#ppMailSay').textContent='Hidden'; return; }
+    try{ const j=await getSecret(); const w=j.welcome||{};
+         mb.innerHTML=`<b>${esc(w.subject||'')}</b>${esc(w.text||'')}`; mb.hidden=false; ms.innerHTML=PPI.hide;
+         $('#ppMailSay').textContent='To '+(w.to||a.email||''); }
+    catch(e){ toast(e.message||'Could not load the invite'); } };
+  const mc=$('#ppMailCopy');
+  if(mc)mc.onclick=async()=>{ try{ ppCopyIcon(mc,mailText(await getSecret())); }catch(e){ toast(e.message||'Could not load the invite'); } };
+  // ---- security ----
+  const un=$('#ppUnlock');
+  if(un)un.onclick=async()=>{ un.disabled=true;
+    try{ await api('/account',{method:'POST',body:JSON.stringify({action:'unlock',person})}); toast('Unlocked'); await pplReopen(person); }
+    catch(e){ toast(e.message||'Could not unlock'); un.disabled=false; } };
+  const rs=$('#ppReset'); if(rs)rs.onclick=()=>confirmAcct('reenrol',person);
+  const out=$('#ppOut');
+  if(out)out.onclick=async()=>{
+    if(!await uiConfirm(`Sign ${pplName(a)} out everywhere?`,{detail:'Every phone and computer they use has to sign in again. Their Face ID stays set up.',ok:'Sign out everywhere'}))return;
+    try{ await api('/account',{method:'POST',body:JSON.stringify({action:'signOutEverywhere',person})}); toast('Signed out everywhere'); await pplReopen(person); }
+    catch(e){ toast(e.message||'Could not sign them out'); }
+  };
+  $$('[data-pdev]').forEach(b=>b.onclick=async()=>{
+    if(!await uiConfirm(`Remove ${b.dataset.plab||'this device'}?`,{detail:'Face ID stops working on that device. Use this when a phone is lost or replaced.',ok:'Remove',danger:true}))return;
+    try{ await api('/account',{method:'POST',body:JSON.stringify({action:'removePasskey',person,id:b.dataset.pdev,label:b.dataset.plab})});
+         toast('Removed'); await pplReopen(person); }
+    catch(e){ toast(e.message||'Could not remove it'); }
+  });
+  const cd=$('#ppCode'); if(cd)cd.onclick=()=>npReissue(person);
+  // ---- contact ----
+  const em=$('#ppEmail');
+  if(em)em.onclick=async()=>{
+    const v=await uiPrompt(`New email for ${pplName(a)}`,{detail:'They sign in with it from now on. The old address keeps working too.',value:a.email||'',ok:'Save'});
+    if(!v||v.trim()===a.email)return;
+    try{ await api('/account',{method:'POST',body:JSON.stringify({action:'email',person,email:v.trim()})}); toast('Email changed'); await pplReopen(person); }
+    catch(e){ toast(e.message||'Could not change the email'); }
+  };
+  // ---- disable / enable ----
+  const dis=$('#ppDisable'); if(dis)dis.onclick=()=>confirmAcct('retire',person,a.addedInApp&&!a.enrolled?true:a.addedInApp);
+  const en=$('#ppEnable'); if(en)en.onclick=()=>confirmAcct('restore',person,!!a.addedInApp);
+  pplHistory(person);
+}
+
+/* ADD PERSON. One form for everybody: the first question is what access they need, and only the
+   questions that apply to that answer are asked. */
+const AP_ACCESS=[
+  {v:'provider',icon:PICON.provider,t:'Provider',s:'On the schedule'},
+  {v:'admin',   icon:PICON.admin,   t:'Admin',   s:'Runs the schedule and people'},
+  {v:'viewer',  icon:PICON.viewer,  t:'View only',s:'Sees every schedule'},
+  {v:'clinic',  icon:PICON.clinic,  t:'Clinic desk',s:'Clinics tab, read-only'},
+];
+const AP_HINT={
+  provider:'They see their own schedule, request time off and swap shifts. Which shifts they can be offered starts as the person you pick below.',
+  admin:'They can change the schedule, approve swaps and manage people. The admin view asks them for a code from an authenticator app.',
+  viewer:'They can open any provider\'s schedule and change nothing. Good for an accountant or a manager.',
+  clinic:'They see the Clinics tab and who is covering each clinic, and change nothing. No authenticator app needed.',
+};
+/* "START AS" PICKER (AB, 2026-11-28: "a modern dropdown and search ... like the team schedule ...
+   with divisions"). The team-schedule people picker, single choice, grouped by division in the
+   dashboard's order. Divisions come from the admin-only accounts reply (PPL.divisions): the app's
+   own data never carries a category. Somebody the build does not know lands under Other. */
+const NP_DIVS=[['Partner Physician','Partners'],['Employed Physician','Employed'],['Employed Nocturnist','Nocturnists'],
+               ['Moonlighter','Moonlighters'],['Sleep Physician','Sleep'],['APP Provider','APPs']];
+function npLikeHTML(people,sel){
+  const div=PPL.divisions||{};
+  const groups=NP_DIVS.map(([k,l])=>({l,list:people.filter(n=>div[n]===k)}));
+  const known=new Set(NP_DIVS.map(x=>x[0]));
+  const rest=people.filter(n=>!known.has(div[n]));
+  if(rest.length)groups.push({l:Object.keys(div).length?'Other':'Providers',list:rest});
+  const row=n=>`<button type="button" class="pkrrow nplkrow${n===sel?' on':''}" data-like="${esc(n)}" data-q="${esc((fullOf(n)+' '+n).toLowerCase())}"><span>${esc(fullOf(n)||n)}</span><i>✓</i></button>`;
+  return `<details class="pkr pks nplk" id="npLikeP">
+    <summary>${PK_ICON.ppl}<span class="nplklab">${esc(sel?(fullOf(sel)||sel):'Choose a provider')}</span><i>${PK_CHEV}</i></summary>
+    ${pkSearchHTML('npLikeP','Search providers')}
+    <div class="pkrbody">${groups.filter(g=>g.list.length).map(g=>
+      `<div class="pkrrow pkrhd">${esc(g.l)}<span class="n">${g.list.length}</span></div>${g.list.map(row).join('')}`).join('')}
+      <div class="pknone" hidden>No matches</div></div></details>`;
+}
+function npLikeMark(root,v){
+  if(!root)return;
+  root.querySelectorAll('[data-like]').forEach(b=>b.classList.toggle('on',b.dataset.like===v));
+  const l=root.querySelector('.nplklab'); if(l)l.textContent=v?(fullOf(v)||v):'Choose a provider';
+}
+function wireNpLike(root,pick){
+  if(!root)return;
+  PKQ[root.id]='';
+  wirePkSearch(root);
+  root.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{ pick(b.dataset.like); root.open=false; });
+  // Closes on a tap anywhere else, like every other dropdown should.
+  const away=e=>{ if(!root.isConnected){ document.removeEventListener('pointerdown',away,true); return; }
+                  if(root.open&&!root.contains(e.target))root.open=false; };
+  document.addEventListener('pointerdown',away,true);
+}
+function openAddPerson(){
+  let access='provider', kind='physician', likeTouched=false;
+  const people=(DATA.people||[]).slice().sort((a,b)=>String(fullOf(a)).localeCompare(String(fullOf(b))));
+  sheet('Add person',`
+    <div class="np2">
+      <div class="fld"><label for="npFirst">First name</label><input id="npFirst" maxlength="40" autocomplete="off" placeholder="Jane"></div>
+      <div class="fld"><label for="npName">Last name</label><input id="npName" maxlength="40" autocomplete="off" placeholder="Smith"></div>
+    </div>
+    <div class="fld"><label for="npEmail">Email</label><input id="npEmail" type="email" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="where the invite goes"></div>
+    <div class="pq"><div class="pqh">What access do they need?</div>
+      ${choiceCardsHTML('apAcc','acc',AP_ACCESS,access)}
+      <div class="pphint" id="apHint"></div></div>
+    <label class="tgl" id="apOnRow"><input type="checkbox" id="apOn"><span class="tglk"></span>They also work shifts</label>
+    <div id="apSched">
+      <div class="fld"><label>Kind of provider</label>
+        <div class="spkm" role="radiogroup" aria-label="Kind" id="apKinds">${NP_KINDS.map(([k,l])=>
+          `<button type="button" class="${k===kind?'on':''}" role="radio" aria-checked="${k===kind}" data-npk="${k}">${l}</button>`).join('')}</div></div>
+      <div class="fld"><label>Shifts they can work start as</label>${npLikeHTML(people,'')}</div>
+    </div>
+    <label class="tgl" id="apAdmRow"><input type="checkbox" id="apAdm"><span class="tglk"></span>Also make them an admin</label>
+    <label class="tgl"><input type="checkbox" id="apSend" checked><span class="tglk"></span>Email them the invite now</label>
+    <div class="msg" id="npMsg"></div>
+    <div class="pfoot"><div class="pfsum" id="apSum"></div>
+      <div class="pfbtns"><button class="btn gho" id="npX">Cancel</button><button class="btn pri" id="npGo">Add person</button></div></div>`,
+    ()=>pplBackToList());
+  $('#sheet').classList.add('tall');
+  const like={value:''};
+  const setLike=v=>{ like.value=v; npLikeMark($('#npLikeP'),v); };
+  const syncLike=()=>{ if(!likeTouched){ const d=npDefaultLike(kind); if(d)setLike(d); } };
+  const onPick=v=>{ likeTouched=true; setLike(v); };
+  wireNpLike($('#npLikeP'),onPick);
+  syncLike();
+  // Opened from somewhere other than People: the divisions have not been read yet.
+  if(!Object.keys(PPL.divisions||{}).length)pplLoad().then(()=>{
+    const r=$('#npLikeP'); if(!r||!Object.keys(PPL.divisions||{}).length)return;
+    r.outerHTML=npLikeHTML(people,like.value); wireNpLike($('#npLikeP'),onPick); }).catch(()=>{});
+  const sched=()=>access==='provider'||(access==='admin'&&$('#apOn').checked);
+  const willAdmin=()=>access==='admin'||(access==='provider'&&$('#apAdm').checked);
+  const paint=()=>{
+    $$('#apAcc [data-acc]').forEach(x=>{ const on=x.dataset.acc===access; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); });
+    $('#apHint').textContent=AP_HINT[access];
+    $('#apOnRow').hidden=access!=='admin';
+    $('#apAdmRow').hidden=access!=='provider';
+    $('#apSched').hidden=!sched();
+    const f=($('#npFirst').value||'').trim(), l=($('#npName').value||'').trim();
+    $('#apSum').innerHTML=`<span class="pf1"><b>${esc((f+' '+l).trim()||'New person')}</b></span><span>${
+      esc(willAdmin()?(sched()?'Admin, on the schedule':'Admin'):AP_ACCESS.find(x=>x.v===access).t)}</span>`;
+  };
+  $$('#apAcc [data-acc]').forEach(b=>b.onclick=()=>{ access=b.dataset.acc; paint(); });
+  $$('#apKinds [data-npk]').forEach(b=>b.onclick=()=>{
+    kind=b.dataset.npk;
+    $$('#apKinds [data-npk]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); });
+    syncLike(); });
+  ['apOn','apAdm'].forEach(id=>$('#'+id).onchange=paint);
+  ['npFirst','npName'].forEach(id=>$('#'+id).oninput=paint);
+  paint();
+  $('#npX').onclick=()=>pplBackToList();
+  $('#npGo').onclick=async()=>{
+    const m=$('#npMsg'), say=(t,bad)=>{ m.textContent=t; m.className='msg on'+(bad?' bad':''); };
+    const name=($('#npName').value||'').trim(), first=($('#npFirst').value||'').trim();
+    const email=($('#npEmail').value||'').trim();
+    if(!first||!name) return say('Enter their first and last name.',true);
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('Enter the email the invite goes to.',true);
+    const go=$('#npGo'); go.disabled=true; say('Adding…');
+    const body={action:'create',name,first,email,access,base:location.origin,send:$('#apSend').checked,
+      ...(sched()?{kind,likeOf:like.value}:{}),
+      ...(access==='admin'?{onSchedule:$('#apOn').checked}:{}),
+      ...(access==='provider'&&$('#apAdm').checked?{makeAdmin:true}:{})};
+    try{
+      const r=willAdmin()
+        ? await pplWithGrant(g=>api('/newprovider',{method:'POST',body:JSON.stringify({...body,grant:g})}))
+        : await api('/newprovider',{method:'POST',body:JSON.stringify(body)});
+      showProviderResult(r,true);
+    }catch(e){ say(e.cancelled?'':(e.message||'Could not add them'),!e.cancelled); go.disabled=false; }
+  };
+  setTimeout(()=>{ const f=$('#npFirst'); if(f)f.focus(); },60);
+}
+function openNewProvider(){ return openAddPerson(); }
+
 /* The awkward step. Reopening only restores access, so it asks for the password and no more;
    the two that take access away also want the name typed back. */
-function confirmAcct(action,person){
+function confirmAcct(action,person,added){
   const full=fullOf(person)||person;
   const copy={
     retire:{ t:'Close this account',
@@ -12468,8 +13339,12 @@ function confirmAcct(action,person){
              w:`Clears <b>${esc(full)}</b>'s password, authenticator and Face ID. They set the
                 account up again from their access code, which keeps working. Use this when
                 somebody has lost the phone their authenticator was on.` },
-    restore:{t:'Reopen this account',
+    restore:{t:'Re-enable this account',
              w:`<b>${esc(full)}</b> can sign in again with the password they already had.` },
+    clear2fa:{t:'Remove 2-step sign-in',
+             w:`Removes <b>${esc(full)}</b>'s authenticator and recovery codes. Their password stays
+                the same. Use this when they have lost the phone their authenticator was on. If
+                they are an admin, they need to set one up again before the admin view will open.` },
   }[action];
   const needName=action!=='restore';
   const danger=action==='retire';
@@ -12479,6 +13354,7 @@ function confirmAcct(action,person){
         <div><b>${esc(full)}</b><span class="cawhat">${
           action==='retire'?'Access removed - reversible'
           :action==='reenrol'?'Password and authenticator cleared'
+          :action==='clear2fa'?'Authenticator removed, password kept'
           :'Access given back'}</span></div></div>
       <p class="cadesc">${copy.w}</p>
     </div>
@@ -12497,8 +13373,8 @@ function confirmAcct(action,person){
     <div class="btnrow two">
       <button class="btn gho" id="caNo">Cancel</button>
       <button class="btn ${danger?'warnbtn':'pri'}" id="caGo">${copy.t}</button>
-    </div>`);
-  $('#caNo').onclick=closeSheet;
+    </div>`,()=>openPerson(person));
+  $('#caNo').onclick=()=>openPerson(person);
   $('#caGo').onclick=async()=>{
     const pw=$('#caPw').value, nm=needName?$('#caNm').value.trim():undefined;
     const say=(t)=>{const m=$('#caMsg'); m.textContent=t; m.className='siMsg on bad';};
@@ -12507,11 +13383,13 @@ function confirmAcct(action,person){
                                return say(`Type ${person} exactly to confirm.`); }
     $('#caGo').disabled=true;
     try{
-      const j=await api('/account',{method:'POST',
+      // Somebody added in the app is retired at /api/newprovider, which closes their code AND
+      // any password they have set; the body is the same shape either way.
+      const j=await api(added?'/newprovider':'/account',{method:'POST',
         body:JSON.stringify({action,person,password:pw,...(needName?{confirm:nm}:{})})});
       if(action==='reenrol'){ afterReset(person,j); return; }
-      closeSheet(); toast(j.note||'Done');
-      await showAccounts();          // re-read rather than patch the row: the server decides
+      toast(j.note||'Done');
+      await pplReopen(person);       // re-read rather than patch the row: the server decides
     }catch(e){ say(e.message||'Could not save'); $('#caGo').disabled=false; }
   };
 }
@@ -12546,7 +13424,7 @@ function afterReset(person,j){
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,()=>toast(t));
     else toast(t);
   };
-  $('#rsDone').onclick=async()=>{ closeSheet(); await showAccounts(); };
+  $('#rsDone').onclick=async()=>{ await pplReopen(person); };
 }
 function showAdminHome(){
   keepView('adminhome');
@@ -13009,7 +13887,7 @@ async function loadPortal(token){
   const j=await r.json();
   if(!r.ok)throw new Error(j.error||'Could not load your schedule');
   DATA=j.data;
-  SESSION={token,person:j.person,role:j.role};
+  SESSION={token,person:j.person,role:j.role,reports:(j.reports===true||j.reports===false)?j.reports:undefined};
   // The dashboard runs in a same-origin frame and reads its identity from sessionStorage, so
   // handing it the session here means signing in once covers both. Without this it showed its
   // own "Sign in" button to someone who had just signed in.
@@ -13125,7 +14003,7 @@ function stepPassword(email){
            talking to an older API behaves as it did. */
         const offer=(j.offer2fa!==undefined)?j.offer2fa:!j.twoFactor;
         if(!offer){ await loadPortal(j.token); return; }
-        stepOffer2fa(em,pw,j.token);
+        stepOffer2fa(em,pw,j.token,!!j.require2fa);
         return;
       }
       if(j.need==='2fa'){ step2fa(em,pw); return; }
@@ -13220,14 +14098,17 @@ function step2fa(email,pw){
 
 /* Step 2b - no authenticator yet. Offered, not imposed: locking someone out of their own
    schedule because they have not set up 2FA yet is worse than letting them in and asking again. */
-function stepOffer2fa(email,pw,token){
+function stepOffer2fa(email,pw,token,required){
+  /* REQUIRED (an admin switched two-step on for them from People, 2026-11-28): the same screen
+     with no "Not now". */
   siPaint(`
-    <div class="siStep">One more thing</div>
-    <div class="siLead">Protect your account with an authenticator app. It takes about a minute,
-      and means a stolen password alone is not enough to open your schedule.</div>
+    <div class="siStep">${required?'Two-step sign-in is required':'One more thing'}</div>
+    <div class="siLead">${required?'Your admin has turned on two-step sign-in for your account. Set up an authenticator app to continue. It takes about a minute.'
+      :'Protect your account with an authenticator app. It takes about a minute, and means a stolen password alone is not enough to open your schedule.'}</div>
     <button class="siB" id="siSetup">Set up two-factor</button>
-    <button class="siGhost" id="siLater">Not now - take me to my schedule</button>`);
-  document.querySelector('#siLater').onclick=()=>loadPortal(token).catch(e=>siSay(e.message,true));
+    ${required?'':'<button class="siGhost" id="siLater">Not now - take me to my schedule</button>'}`);
+  const later=document.querySelector('#siLater');
+  if(later)later.onclick=()=>loadPortal(token).catch(e=>siSay(e.message,true));
   document.querySelector('#siSetup').onclick=async()=>{
     siSay('Preparing…');
     try{
@@ -13487,6 +14368,9 @@ function showGate(){ stepPassword(lastLoginEmail()); }
         // Keep the renewed device token, so the 90 days restart every time the app is opened.
         // Without this the server renewed it and the browser threw the new one away.
         keepDevice(j.device);
+        // Only an admin exempt from two-factor gets one here (see session.js): without it the
+        // Admin view asked her for a code she has no way to produce.
+        if(j.grant)keepGrant(j.grant);
         // Resuming is exactly the moment to ask, if there is something to ask with.
         if(await maybeLock())return;
         try{sessionStorage.setItem('__tok',j.token);}catch(e){}

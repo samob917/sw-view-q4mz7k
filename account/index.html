@@ -441,6 +441,8 @@ $('#b2').onclick=async()=>{
       busy(b,false,'Continue');
       return;
     }
+    /* REQUIRED BY AN ADMIN (People page, 2026-11-28): no way past it but setting it up. */
+    $('#b3skip').style.display=j.require2fa?'none':'';
     go('p3',2,'Add two-factor');
     setTimeout(()=>$('#totp').focus(),60);
   }catch(e){ say('#m2',e.message);
