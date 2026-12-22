@@ -6721,6 +6721,48 @@ let PRINT_TEAM=null;   // set by the team schedule's Print button; one print, th
 function buildPrintable(){
   let host=document.querySelector('#printOnly');
   if(!host){ host=el('div',''); host.id='printOnly'; document.body.appendChild(host); }
+  /* THE ADMIN DASHBOARD IS IN A FRAME, AND A PHONE PRINTS THE PAGE, NOT THE FRAME (2026-12-21:
+     "it does not seem to work on production when not in focus mode" ... "well nto on my phone").
+     #admWrap lives inside main, main is a direct child of body, and the print block above hides
+     `body>*:not(#printOnly)`. So printing the portal while Admin view is open hid the dashboard
+     iframe outright and printed #printOnly, which in admin mode holds the signed-in physician's
+     own shift list -- for an admin looking at everybody's schedule, an empty sheet.
+
+     Two rounds of fixes to build_presentation.py could not touch this: presentation.html is
+     never the document a phone is printing. The dashboard's own Export -> Print works because it
+     calls window.print() from inside the frame, which is why focus mode looked fine.
+
+     The frame cannot simply be left visible for print -- no browser paginates an iframe's
+     scrolled content; you get its first screenful and nothing else. So the dashboard's built
+     print grid is copied OUT of the frame and into #printOnly, which is the same thing the team
+     schedule's Print button already does through PRINT_TEAM.
+
+     Its stylesheet comes with it. The grid's rules are written against #printGrid, .pweek and
+     the rest, so they only match once the dashboard's own CSS is present; this also brings its
+     @page{size:landscape}, which is the right paper for a 1320px grid. Everything else in that
+     stylesheet names elements the print block has already hidden, so it has nothing to damage.
+     Same origin, so contentDocument is readable -- guarded anyway, because a frame that has not
+     finished loading should print a line of explanation and not a blank sheet. */
+  if(document.body.classList.contains('adminmode')){
+    const fr=document.querySelector('#admFrame');
+    let fd=null; try{ fd=fr&&fr.contentDocument; }catch(e){ fd=null; }
+    if(fd){
+      /* BUILD IT FIRST. #printGrid is filled on the frame's own beforeprint, which printing the
+         PARENT never fires, so without this the copy is whatever the frame last built -- or
+         nothing at all on a frame that has never been printed. */
+      try{ fr.contentWindow.buildPrintGrid&&fr.contentWindow.buildPrintGrid(); }catch(e){}
+      const g=fd.querySelector('#printGrid');
+      if(g&&g.innerHTML.trim()){
+        const css=[...fd.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+        host.innerHTML='<style>'+css+'</style><div id="printGrid">'+g.innerHTML+'</div>';
+        return;
+      }
+    }
+    host.innerHTML='<h1>Admin dashboard</h1><p>The dashboard had not finished loading when the '+
+      'print started. Open it, wait for the schedule to appear, then print again - or use '+
+      'Export → Print inside the dashboard itself.</p>';
+    return;
+  }
   if(PRINT_TEAM){
     /* DANIELLE'S "CUSTOM DATE RANGE EXAMPLE" (2026-10-06) is a print dialog: start date, end
        date, print. The team schedule prints whatever period is showing - quarter, month or the
@@ -7157,7 +7199,7 @@ function save(txt,name,mime){
 let pickSel=new Set(),pickKind='off',pickMonth=0;
 /* ---------- live API: identity, requests, swaps ---------- */
 const API='https://elig-api.vercel.app/api';
-const BUILD='261221.2137';           // shown in the account bar so a stale app is obvious
+const BUILD='261221.2238';           // shown in the account bar so a stale app is obvious
 const TEST_BUILD=false;   // true only on the copy at /test/
 const PH_KEY='phc_pr4QepiHtyMUqSymFZFyH2s2jKesJJEi4sWDjhaKttDN', PH_HOST='https://us.i.posthog.com';
 /* THE POLICY OPENS IN THE APP. A link out from an installed app lands in a separate browser
